@@ -201,11 +201,12 @@ create policy "diary_delete_own"
   on public.diary_entries for delete to authenticated
   using ((select auth.uid()) = user_id);
 
--- Table privileges: guests get nothing; clients cannot write titles
-revoke all on public.profiles, public.titles, public.watchlist_items, public.diary_entries from anon;
-revoke insert, delete, truncate on public.profiles from authenticated;
-revoke insert, update, delete, truncate on public.titles from authenticated;
-revoke update, truncate on public.watchlist_items from authenticated;
+  -- Table privileges: guests get nothing; clients cannot write titles
+  revoke all on public.profiles, public.titles, public.watchlist_items, public.diary_entries from anon;
+  revoke insert, delete, truncate on public.profiles from authenticated;
+  revoke insert, update, delete, truncate on public.titles from authenticated;
+  revoke update, truncate on public.watchlist_items from authenticated;
+  revoke truncate on public.diary_entries from authenticated;
 
 -- 6. upsert_title: server-only (service_role)
 create or replace function public.upsert_title(
