@@ -7,7 +7,13 @@ import { GenderField } from "./gender-field";
 import { DateField } from "./date-field";
 import { Field, FormAlert, SubmitButton } from "./fields";
 
-export function CreateProfileForm({ maxDate }: { maxDate: string }) {
+export function CreateProfileForm({
+  maxDate,
+  next,
+}: {
+  maxDate: string;
+  next: string;
+}) {
   const [state, action] = useActionState<ProfileState, FormData>(
     createProfile,
     {},
@@ -15,6 +21,7 @@ export function CreateProfileForm({ maxDate }: { maxDate: string }) {
 
   return (
     <form action={action} className="flex flex-col gap-6">
+      <input type="hidden" name="next" value={next} />
       <FormAlert error={state.error} />
 
       <Field

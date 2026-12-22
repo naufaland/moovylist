@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { safePostLoginPath } from "@/lib/auth/safe-next";
 
 export async function getOnboardingPath(
   supabase: SupabaseClient,
   userId: string,
+  next?: string | null,
 ) {
   const { data, error } = await supabase
     .from("profiles")
@@ -12,5 +14,10 @@ export async function getOnboardingPath(
 
   if (error) console.error("getOnboardingPath:", error.message);
 
-  return data?.onboarded_at ? null : "/create-profile";
+  if (data?.onboarded_at) return null;
+
+  const target = safePostLoginPath(next);
+  return target === "/"
+    ? "/create-profile"
+    : `/create-profile?next=${encodeURIComponent(target)}`;
 }

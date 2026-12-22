@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import type { ProfileState } from "@/lib/auth/types";
+import { safePostLoginPath } from "@/lib/auth/safe-next";
 
 function isRealDate(v: string): boolean {
   const d = new Date(`${v}T00:00:00Z`);
@@ -99,5 +100,5 @@ export async function createProfile(
   }
 
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect(safePostLoginPath(str(formData.get("next"))));
 }

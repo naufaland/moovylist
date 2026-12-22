@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { safeNextPath } from "@/lib/auth/safe-next";
+import { safeNextPath, safePostLoginPath } from "@/lib/auth/safe-next";
 import type { AuthState } from "@/lib/auth/types";
 import {
   resetRequestSchema,
@@ -54,10 +54,15 @@ export async function signIn(
     };
   }
 
-  const onboardingPath = await getOnboardingPath(supabase, data.user.id);
+  const nextPath = safePostLoginPath(str(formData.get("next")));
+  const onboardingPath = await getOnboardingPath(
+    supabase,
+    data.user.id,
+    nextPath,
+  );
 
   revalidatePath("/", "layout");
-  redirect(onboardingPath ?? safeNextPath(str(formData.get("next"))));
+  redirect(onboardingPath ?? nextPath);
 }
 
 export async function signUp(
@@ -168,6 +173,8 @@ export async function updatePassword(
   if (error) {
     return { error: "Could not update the password. Try a different one." };
   }
+
+  await supabase.auth.signOut({ scope: "others" });
 
   revalidatePath("/", "layout");
   redirect("/");
