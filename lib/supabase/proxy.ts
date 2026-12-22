@@ -1,7 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PREFIXES = ["/watchlist", "/diary", "/profile"];
+const PROTECTED_PREFIXES = [
+  "/watchlist",
+  "/diary",
+  "/profile",
+  "/create-profile",
+];
 const GUEST_ONLY_PATHS = ["/login", "/register"];
 
 function matches(pathname: string, prefix: string) {
@@ -20,7 +25,9 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value),
+          );
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options),

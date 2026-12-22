@@ -22,10 +22,12 @@ const terms = z
     message: "You must accept the Terms and Privacy Policy.",
   });
 
+const MISMATCH = "Passwords don’t match.";
+
 export const signUpSchema = z
   .object({ email, password, confirmPassword: z.string(), terms })
   .refine((d) => d.password === d.confirmPassword, {
-    message: "Passwords don’t match.",
+    message: MISMATCH,
     path: ["confirmPassword"],
   });
 
@@ -34,6 +36,6 @@ export const resetRequestSchema = z.object({ email });
 export const updatePasswordSchema = z
   .object({ password, confirmPassword: z.string() })
   .refine((d) => d.password === d.confirmPassword, {
-    message: "Passwords do not match.",
+    message: MISMATCH,
     path: ["confirmPassword"],
   });

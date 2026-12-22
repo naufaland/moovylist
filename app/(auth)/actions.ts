@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { safeNextPath, safePostLoginPath } from "@/lib/auth/safe-next";
+import { safePostLoginPath } from "@/lib/auth/safe-next";
 import type { AuthState } from "@/lib/auth/types";
 import {
   resetRequestSchema,

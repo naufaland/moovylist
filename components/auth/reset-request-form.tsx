@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { Mail } from "lucide-react";
 import { requestPasswordReset } from "@/app/(auth)/actions";

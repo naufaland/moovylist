@@ -1,11 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { resendConfirmation, signIn } from "@/app/(auth)/actions";
 import type { AuthState } from "@/lib/auth/types";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { TextLink } from "@/components/ui/text-link";
 import { TextButton } from "@/components/ui/text-button";
 import { Field, FormAlert, SubmitButton } from "./fields";
@@ -16,14 +14,21 @@ export function LoginForm({ next }: { next: string }) {
     AuthState,
     FormData
   >(resendConfirmation, {});
+  const [latest, setLatest] = useState<"signin" | "resend">("signin");
+
+  const alertError = latest === "resend" ? resendState.error : state.error;
+  const alertMessage = latest === "resend" ? resendState.message : undefined;
 
   return (
-    <form action={action} className="flex flex-col gap-6">
+    <form
+      action={(formData) => {
+        setLatest("signin");
+        action(formData);
+      }}
+      className="flex flex-col gap-6"
+    >
       <input type="hidden" name="next" value={next} />
-      <FormAlert
-        error={resendState.error ?? state.error}
-        message={resendState.message}
-      />
+      <FormAlert error={alertError} message={alertMessage} />
 
       <div className="flex flex-col gap-4">
         <Field
@@ -49,20 +54,7 @@ export function LoginForm({ next }: { next: string }) {
 
       <div className="flex flex-col gap-3">
         <SubmitButton>Sign in</SubmitButton>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Checkbox
-              id="remember"
-              name="remember"
-              className="size-[18px] rounded-[4px] border-input bg-input-background dark:bg-input-background"
-            />
-            <Label
-              htmlFor="remember"
-              className="text-sm font-semibold text-link"
-            >
-              Remember me
-            </Label>
-          </div>
+        <div className="flex justify-end">
           <TextLink href="/reset-password">Forgot Password?</TextLink>
         </div>
       </div>
@@ -71,7 +63,10 @@ export function LoginForm({ next }: { next: string }) {
         <div className="-mt-2 text-center">
           <TextButton
             type="submit"
-            formAction={resendAction}
+            formAction={(formData) => {
+              setLatest("resend");
+              resendAction(formData);
+            }}
             formNoValidate
             disabled={resendPending}
             underline
