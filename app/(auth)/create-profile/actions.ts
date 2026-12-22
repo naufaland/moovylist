@@ -4,6 +4,12 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import type { ProfileState } from "@/lib/auth/types";
+
+function isRealDate(v: string): boolean {
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
 
 const createProfileSchema = z.object({
   username: z
@@ -14,42 +20,30 @@ const createProfileSchema = z.object({
       /^[a-z0-9_]{3,20}$/,
       "Use 3–20 characters: letters, numbers, or underscore.",
     ),
-  name: z.string().trim().min(1, "Enter your name.").max(60),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Enter your name.")
+    .max(50, "Use 50 characters or fewer."),
   birthDate: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose your birth date.")
-    .refine((v) => {
-      const d = new Date(`${v}T00:00:00Z`);
-      return (
-        !Number.isNaN(d.getTime()) &&
-        v >= "1900-01-01" &&
-        v <= new Date().toISOString().slice(0, 10)
-      );
-    }, "Enter a valid birth date."),
+    .refine(isRealDate, "Enter a valid birth date.")
+    .refine(
+      (v) => v >= "1900-01-01" && v <= new Date().toISOString().slice(0, 10),
+      "Enter a valid birth date.",
+    ),
   gender: z.enum(["female", "male"]).nullable(),
 });
-
-export type CreateProfileState = {
-  error?: string;
-  fieldErrors?: Partial<
-    Record<"username" | "name" | "birthDate" | "gender", string[]>
-  >;
-  values?: {
-    username: string;
-    name: string;
-    birthDate: string;
-    gender: string;
-  };
-};
 
 function str(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value : "";
 }
 
 export async function createProfile(
-  _prev: CreateProfileState,
+  _prev: ProfileState,
   formData: FormData,
-): Promise<CreateProfileState> {
+): Promise<ProfileState> {
   const rawGender = str(formData.get("gender"));
   const values = {
     username: str(formData.get("username")),

@@ -23,8 +23,14 @@ import {
 function parse(v: string): Date | undefined {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
   if (!m) return undefined;
-  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return Number.isNaN(d.getTime()) ? undefined : d;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const day = Number(m[3]);
+  const d = new Date(y, mo - 1, day);
+  if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== day) {
+    return undefined;
+  }
+  return d;
 }
 
 function format(d: Date) {

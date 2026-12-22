@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState } from "react";
-import { User } from "lucide-react";
 import { createProfile } from "@/app/(auth)/create-profile/actions";
 import type { ProfileState } from "@/lib/auth/types";
 import { GenderField } from "./gender-field";
@@ -33,6 +32,7 @@ export function CreateProfileForm({ maxDate }: { maxDate: string }) {
         autoComplete="name"
         defaultValue={state.values?.name}
         errors={state.fieldErrors?.name}
+        maxLength={50}
       />
       <DateField
         label="Date of Birth"
