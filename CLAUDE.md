@@ -5,14 +5,17 @@ This document provides project context and guidelines for Claude Code and AI age
 ---
 
 ## 📌 Project Overview
-**Moovylist** is a modern movie and TV show discovery & watchlist tracking web application built with Next.js (App Router), React 19, TypeScript, and Tailwind CSS.
+**Moovylist** is a personal movie journal built with Next.js (App Router), React 19, TypeScript, Tailwind CSS and Supabase. Users discover films, keep a private watchlist, and log what they watched. TV series are out of scope.
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 - **Framework**: [Next.js](https://nextjs.org/) (App Router, Turbopack)
 - **Frontend**: [React 19](https://react.dev/), TypeScript
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/), shadcn/ui primitives
+- **Backend**: [Supabase](https://supabase.com/) (Auth, PostgreSQL, migrations in `supabase/migrations/`)
+- **Validation**: Zod
+- **Testing**: Vitest + React Testing Library
 - **Linting**: [ESLint](https://eslint.org/) (`eslint-config-next`)
 - **Package Manager**: `npm`
 
@@ -31,9 +34,11 @@ npm run build        # Build production bundle
 npm run start        # Run production server
 ```
 
-### Quality & Linting
+### Quality & Testing
 ```bash
 npm run lint         # Run ESLint checks
+npm run test         # Run Vitest once
+npm run test:watch   # Vitest in watch mode
 ```
 
 ---
@@ -42,19 +47,42 @@ npm run lint         # Run ESLint checks
 
 ```
 moovylist/
-├── app/                  # Next.js App Router pages, layouts, and route handlers
-│   ├── layout.tsx        # Root layout with fonts & metadata
-│   ├── page.tsx          # Homepage
-│   └── globals.css       # Tailwind & global stylesheet
-├── components/           # Reusable UI and feature components
-│   ├── ui/               # Base design system primitives (buttons, inputs, cards)
-│   └── movies/           # Domain-specific components (movie card, watchlist, etc.)
-├── lib/                  # Utilities, helper functions, and shared client/server code
-├── types/                # Shared TypeScript types and interfaces
-├── public/               # Static assets (images, icons, SVGs)
-├── package.json          # Dependencies and scripts
-└── tsconfig.json         # TypeScript configuration
+├── app/                          # Routing layer: pages, layouts, route handlers
+│   ├── (auth)/                   # Auth pages, one folder per page
+│   │   ├── login/                # page.tsx, actions.ts, schema.ts, components/
+│   │   ├── register/
+│   │   ├── reset-password/
+│   │   ├── verify-email/
+│   │   └── create-profile/       # also types.ts
+│   ├── (main)/                   # Main app shell and pages
+│   └── auth/                     # Supabase callback route and auth-code-error page
+├── modules/                      # Shared logic per domain
+│   ├── auth/                     # Shared by several auth pages or used outside (auth)
+│   │   ├── components/               # auth-shell, fields
+│   │   ├── actions.ts                # signOut, resendConfirmation
+│   │   ├── schema.ts, types.ts
+│   │   ├── onboarding.ts, safe-next.ts
+│   │   └── form-data.ts, origin.ts
+│   └── movies/, watchlist/, diary/   # Planned domain modules (components/, actions.ts, schema.ts, types.ts)
+├── components/
+│   ├── ui/                       # Base design system primitives (shadcn)
+│   ├── legal/                    # Terms and privacy dialog/content
+│   ├── sign-out-button.tsx
+│   └── providers.tsx
+├── lib/
+│   ├── supabase/                 # client.ts, server.ts, session.ts
+│   └── utils.ts
+├── supabase/migrations/          # SQL migrations
+├── public/                       # Static assets
+└── proxy.ts                      # Next.js proxy: refreshes the Supabase session
 ```
+
+### Import boundaries
+- A page imports only from its own folder, `modules/*`, `components/` and `lib/`. Never from another page's folder.
+- `modules/*` never imports from `app/`. Modules do not import each other directly.
+- `components/ui` and `lib` never import from `app/` or `modules/`.
+- Every `actions.ts` starts with `"use server"` and exports only async functions; helpers live in separate files.
+- Add `components/`, `hooks/` or `types.ts` to a feature only when it needs them.
 
 ---
 
@@ -69,7 +97,7 @@ moovylist/
 ### 2. TypeScript
 - Always declare clear interfaces/types for component props, data models, and API responses.
 - Avoid `any`. Use `unknown` with type narrowing if types are dynamic.
-- Export shared domain types in dedicated files (e.g., `types/movie.ts`).
+- Keep feature-specific types in that feature's `types.ts`; derive types from Zod schemas with `z.infer` where possible.
 
 ### 3. Styling with Tailwind CSS
 - Use utility classes cleanly and avoid arbitrary values when standard design tokens exist.
