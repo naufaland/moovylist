@@ -1,14 +1,19 @@
 "use client";
 
 import { useActionState } from "react";
-import { User } from "lucide-react";
 import { createProfile } from "@/app/(auth)/create-profile/actions";
 import type { ProfileState } from "@/lib/auth/types";
 import { GenderField } from "./gender-field";
 import { DateField } from "./date-field";
 import { Field, FormAlert, SubmitButton } from "./fields";
 
-export function CreateProfileForm({ maxDate }: { maxDate: string }) {
+export function CreateProfileForm({
+  maxDate,
+  next,
+}: {
+  maxDate: string;
+  next: string;
+}) {
   const [state, action] = useActionState<ProfileState, FormData>(
     createProfile,
     {},
@@ -16,6 +21,7 @@ export function CreateProfileForm({ maxDate }: { maxDate: string }) {
 
   return (
     <form action={action} className="flex flex-col gap-6">
+      <input type="hidden" name="next" value={next} />
       <FormAlert error={state.error} />
 
       <Field
@@ -33,6 +39,7 @@ export function CreateProfileForm({ maxDate }: { maxDate: string }) {
         autoComplete="name"
         defaultValue={state.values?.name}
         errors={state.fieldErrors?.name}
+        maxLength={50}
       />
       <DateField
         label="Date of Birth"

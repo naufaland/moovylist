@@ -27,6 +27,7 @@ type FieldProps = {
   icon?: React.ReactNode;
   hint?: string;
   errors?: string[];
+  maxLength?: number;
 };
 
 export function Field({
@@ -39,6 +40,7 @@ export function Field({
   icon,
   hint,
   errors,
+  maxLength,
 }: FieldProps) {
   const id = useId();
   const isPassword = type === "password";
@@ -61,12 +63,13 @@ export function Field({
           placeholder={placeholder}
           autoComplete={autoComplete}
           defaultValue={defaultValue}
+          maxLength={maxLength}
           required
           aria-invalid={hasError || undefined}
           className="text-sm tracking-[0.4px]"
         />
         {icon ? (
-          <InputGroupAddon className="pl-[15px] text-muted-foreground">
+          <InputGroupAddon className="pl-3.75 text-muted-foreground">
             {icon}
           </InputGroupAddon>
         ) : null}
@@ -104,7 +107,7 @@ export function SubmitButton({ children }: { children: React.ReactNode }) {
     <Button
       type="submit"
       disabled={pending}
-      className="h-[50px] w-full rounded-control text-sm font-semibold"
+      className="h-12.5 w-full rounded-control text-sm font-semibold"
     >
       {pending ? "Please wait…" : children}
     </Button>

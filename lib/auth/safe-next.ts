@@ -1,6 +1,14 @@
 /** Accepts only same-site relative paths (single leading "/"); anything else falls back. */
-export function safeNextPath(next: string | null | undefined, fallback = "/"): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
+export function safeNextPath(
+  next: string | null | undefined,
+  fallback = "/",
+): string {
+  if (
+    !next ||
+    !next.startsWith("/") ||
+    next.startsWith("//") ||
+    next.includes("\\")
+  ) {
     return fallback;
   }
   try {
@@ -10,4 +18,11 @@ export function safeNextPath(next: string | null | undefined, fallback = "/"): s
   } catch {
     return fallback;
   }
+}
+
+export function safePostLoginPath(next: string | null | undefined): string {
+  const path = safeNextPath(next);
+  return path === "/create-profile" || path.startsWith("/create-profile?")
+    ? "/"
+    : path;
 }
