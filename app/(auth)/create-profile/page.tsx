@@ -1,10 +1,10 @@
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AuthCard } from "@/components/auth/auth-shell";
-import { CreateProfileForm } from "@/components/auth/create-profile-form";
-import { safePostLoginPath } from "@/lib/auth/safe-next";
+import { AuthCard } from "@/modules/auth/components/auth-shell";
+import { safePostLoginPath } from "@/modules/auth/safe-next";
 import { createClient } from "@/lib/supabase/server";
+import { CreateProfileForm } from "./components/create-profile-form";
 
 async function CreateProfileContent({
   searchParams,

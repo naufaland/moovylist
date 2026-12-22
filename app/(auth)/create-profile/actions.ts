@@ -4,42 +4,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import type { ProfileState } from "@/lib/auth/types";
-import { safePostLoginPath } from "@/lib/auth/safe-next";
-
-function isRealDate(v: string): boolean {
-  const d = new Date(`${v}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
-}
-
-const createProfileSchema = z.object({
-  username: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(
-      /^[a-z0-9_]{3,20}$/,
-      "Use 3–20 characters: letters, numbers, or underscore.",
-    ),
-  name: z
-    .string()
-    .trim()
-    .min(1, "Enter your name.")
-    .max(50, "Use 50 characters or fewer."),
-  birthDate: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose your birth date.")
-    .refine(isRealDate, "Enter a valid birth date.")
-    .refine(
-      (v) => v >= "1900-01-01" && v <= new Date().toISOString().slice(0, 10),
-      "Enter a valid birth date.",
-    ),
-  gender: z.enum(["female", "male"]).nullable(),
-});
-
-function str(value: FormDataEntryValue | null): string {
-  return typeof value === "string" ? value : "";
-}
+import { str } from "@/modules/auth/form-data";
+import { safePostLoginPath } from "@/modules/auth/safe-next";
+import { createProfileSchema } from "./schema";
+import type { ProfileState } from "./types";
 
 export async function createProfile(
   _prev: ProfileState,
