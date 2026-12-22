@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import { Suspense } from "react";
+import { AuthCard } from "@/components/auth/auth-shell";
 import { ResetRequestForm } from "@/components/auth/reset-request-form";
 import { UpdatePasswordForm } from "@/components/auth/update-password-form";
 import { createClient } from "@/lib/supabase/server";
@@ -11,22 +12,32 @@ async function ResetContent() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  return user ? (
-    <>
-      <h1 className="text-2xl font-semibold">Choose a new password</h1>
-      <UpdatePasswordForm />
-    </>
-  ) : (
-    <>
-      <h1 className="text-2xl font-semibold">Reset your password</h1>
+  if (user) {
+    return (
+      <AuthCard
+        eyebrow="Account recovery"
+        title="Set a new password"
+        description="Choose a new password for your Moovylist account."
+      >
+        <UpdatePasswordForm />
+      </AuthCard>
+    );
+  }
+
+  return (
+    <AuthCard
+      eyebrow="Account recovery"
+      title="Reset your password"
+      description="Enter your email and we'll send reset instructions."
+    >
       <ResetRequestForm />
-    </>
+    </AuthCard>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<p className="text-sm">Loading…</p>}>
+    <Suspense fallback={null}>
       <ResetContent />
     </Suspense>
   );

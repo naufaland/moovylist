@@ -1,10 +1,14 @@
+import { AuthCard } from "@/components/auth/auth-shell";
 import { RegisterForm } from "@/components/auth/register-form";
 
 export default function RegisterPage() {
   return (
-    <>
-      <h1 className="text-2xl font-semibold">Create your account</h1>
+    <AuthCard
+      eyebrow="Your next great story starts here"
+      title="Create an account"
+      description="Join for movie nights worth remembering."
+    >
       <RegisterForm />
-    </>
+    </AuthCard>
   );
 }

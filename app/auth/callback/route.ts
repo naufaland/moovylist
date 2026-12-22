@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/auth/safe-next";
+import { getOnboardingPath } from "@/lib/auth/profile";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -10,7 +11,21 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${next}`);
+
+    if (!error) {
+      let target = next;
+
+      if (target === "/") {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          target = (await getOnboardingPath(supabase, user.id)) ?? "/";
+        }
+      }
+
+      return NextResponse.redirect(`${origin}${target}`);
+    }
   }
 
   return NextResponse.redirect(`${origin}/auth/auth-code-error`);

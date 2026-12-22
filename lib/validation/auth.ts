@@ -16,10 +16,16 @@ export const signInSchema = z.object({
   password: z.string().min(1, "Enter your password."),
 });
 
+const terms = z
+  .string({ error: "You must accept the Terms and Privacy Policy." })
+  .refine((v) => v === "on", {
+    message: "You must accept the Terms and Privacy Policy.",
+  });
+
 export const signUpSchema = z
-  .object({ email, password, confirmPassword: z.string() })
+  .object({ email, password, confirmPassword: z.string(), terms })
   .refine((d) => d.password === d.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "Passwords don’t match.",
     path: ["confirmPassword"],
   });
 

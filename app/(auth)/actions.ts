@@ -13,6 +13,7 @@ import {
   signUpSchema,
   updatePasswordSchema,
 } from "@/lib/validation/auth";
+import { getOnboardingPath } from "@/lib/auth/profile";
 
 function str(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value : "";
@@ -41,19 +42,22 @@ export async function signIn(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) {
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error || !data.user) {
+    const needsConfirmation = error?.code === "email_not_confirmed";
     return {
-      error:
-        error.code === "email_not_confirmed"
-          ? "Please confirm your email before signing in."
-          : "Invalid email or password.",
+      error: needsConfirmation
+        ? "Please confirm your email before signing in."
+        : "Invalid email or password.",
+      needsConfirmation,
       values,
     };
   }
 
+  const onboardingPath = await getOnboardingPath(supabase, data.user.id);
+
   revalidatePath("/", "layout");
-  redirect(safeNextPath(str(formData.get("next"))));
+  redirect(onboardingPath ?? safeNextPath(str(formData.get("next"))));
 }
 
 export async function signUp(
@@ -65,6 +69,7 @@ export async function signUp(
     email: formData.get("email"),
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
+    terms: formData.get("terms"),
   });
   if (!parsed.success) {
     return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
@@ -90,16 +95,12 @@ export async function signUp(
     };
   }
 
-  // Confirm email OFF: a session is returned immediately.
   if (data.session) {
     revalidatePath("/", "layout");
-    redirect("/");
+    redirect("/create-profile");
   }
 
-  return {
-    message: "Check your email for a confirmation link to finish signing up.",
-    values,
-  };
+  redirect(`/verify-email?email=${encodeURIComponent(parsed.data.email)}`);
 }
 
 export async function requestPasswordReset(
@@ -161,4 +162,35 @@ export async function signOut() {
   await supabase.auth.signOut();
   revalidatePath("/", "layout");
   redirect("/login");
+}
+
+export async function resendConfirmation(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const parsed = resetRequestSchema.safeParse({ email: formData.get("email") });
+  if (!parsed.success) {
+    return { error: "Enter a valid email address." };
+  }
+
+  const supabase = await createClient();
+  const origin = await getOrigin();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: parsed.data.email,
+    options: { emailRedirectTo: `${origin}/auth/callback` },
+  });
+
+  if (error) {
+    return {
+      error:
+        error.code === "over_email_send_rate_limit"
+          ? "Please wait a while before requesting another email."
+          : "Could not resend the email. Try again later.",
+    };
+  }
+
+  return {
+    message: "If that account needs confirmation, a new link is on its way.",
+  };
 }

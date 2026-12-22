@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AuthCard } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
 import { safeNextPath } from "@/lib/auth/safe-next";
 
@@ -17,11 +18,14 @@ export default function LoginPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   return (
-    <>
-      <h1 className="text-2xl font-semibold">Sign in to Moovylist</h1>
-      <Suspense fallback={<p className="text-sm">Loading…</p>}>
+    <AuthCard
+      eyebrow="Welcome back"
+      title="Sign in"
+      description="Pick up where your film journal left off."
+    >
+      <Suspense fallback={<div className="h-85" aria-hidden />}>
         <LoginContent searchParams={searchParams} />
       </Suspense>
-    </>
+    </AuthCard>
   );
 }
