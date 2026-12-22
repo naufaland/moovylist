@@ -12,7 +12,7 @@ export default function AuthCodeErrorPage() {
         <div className="flex flex-col gap-3">
           <Link
             href="/login"
-            className="inline-flex h-[50px] w-full items-center justify-center rounded-control bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+            className="inline-flex h-12.5 w-full items-center justify-center rounded-control bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
           >
             Back to sign in
           </Link>
