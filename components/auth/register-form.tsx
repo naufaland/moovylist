@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { signUp } from "@/app/(auth)/actions";
@@ -9,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { TextLink } from "@/components/ui/text-link";
 import { Field, FormAlert, SubmitButton } from "./fields";
+import { LegalDialog } from "../legal/legal-dialog";
 
 export function RegisterForm() {
   const [state, action] = useActionState<AuthState, FormData>(signUp, {});
@@ -54,31 +54,15 @@ export function RegisterForm() {
               id="terms"
               name="terms"
               required
-              className="size-4.5 rounded-lg border-input bg-input-background dark:bg-input-background"
+              className="size-4.5 border-input bg-input-background dark:bg-input-background"
             />
             <Label
               htmlFor="terms"
               className="block text-sm font-normal leading-5.25 text-primary"
             >
               I agree to the{" "}
-              <Link
-                href="/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
-                Terms of Service
-              </Link>
-              ...
-              <Link
-                href="/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
-                Privacy Policy
-              </Link>
-              .
+              <LegalDialog doc="terms">Terms of Service</LegalDialog> and{" "}
+              <LegalDialog doc="privacy">Privacy Policy</LegalDialog>
             </Label>
           </div>
           {state.fieldErrors?.terms ? (
