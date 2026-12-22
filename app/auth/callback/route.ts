@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { safeNextPath } from "@/lib/auth/safe-next";
-import { getOnboardingPath } from "@/lib/auth/profile";
+import { safeNextPath } from "@/modules/auth/safe-next";
+import { getOnboardingPath } from "@/modules/auth/onboarding";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);

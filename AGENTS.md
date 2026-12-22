@@ -5,7 +5,7 @@ This file outlines the behavior, architecture rules, and development practices e
 ---
 
 ## 🎯 Repository Purpose
-**Moovylist** is a movie and television watchlist and discovery web application. It aims to deliver a fast, responsive, and visually stunning user experience for searching, exploring, and curating movie lists.
+**Moovylist** is a personal movie journal: discover films, keep a private watchlist, and log viewing experiences. It aims to deliver a fast, responsive, and visually polished experience.
 
 ---
 
@@ -14,7 +14,10 @@ This file outlines the behavior, architecture rules, and development practices e
 - **Framework**: Next.js 16+ (App Router architecture)
 - **Language**: TypeScript 5+ (Strict Mode enabled)
 - **UI Library**: React 19
-- **Styling**: Tailwind CSS v4
+- **Styling**: Tailwind CSS v4, shadcn/ui primitives
+- **Backend**: Supabase (Auth, PostgreSQL, SQL migrations in `supabase/migrations/`)
+- **Validation**: Zod
+- **Testing**: Vitest + React Testing Library
 - **Runtime / Package Manager**: Node.js / `npm`
 
 ---
@@ -22,12 +25,20 @@ This file outlines the behavior, architecture rules, and development practices e
 ## 📋 Agent Rules & Guidelines
 
 ### 1. Architectural Principles
-- **Server Components by Default**: Place components in `components/` and default to React Server Components. Use `'use client'` only when client-side interactivity, state, or browser APIs are required.
-- **Colocation & Separation of Concerns**:
-  - UI primitives go into `components/ui/`.
-  - Feature-specific components go into `components/<feature>/` (e.g., `components/movies/`, `components/watchlist/`).
-  - Business logic, API clients (e.g. TMDB / OMDb wrappers), and data mappers belong in `lib/`.
-  - Type definitions belong in `types/`.
+- **Server Components by Default**: Default to React Server Components. Use `'use client'` only when client-side interactivity, state, or browser APIs are required.
+- **Folder structure** (see `CLAUDE.md` for the full tree):
+  - Page-specific code lives next to its route in `app/<group>/<page>/`: `page.tsx`, `actions.ts`, `schema.ts`, `types.ts`, plus `components/` and `hooks/` only when needed.
+  - Code shared by several auth pages, or used outside the `(auth)` group, lives in `modules/auth/`.
+  - Domain modules (movies, watchlist, diary) live in `modules/<name>/` with `components/`, `actions.ts`, `schema.ts` and `types.ts`. `app/` only assembles them.
+  - UI primitives go into `components/ui/`. Components shared across modules go into `components/`.
+  - Infrastructure (Supabase clients, session helper, utilities) belongs in `lib/`.
+- **Import boundaries**:
+  - A page may import from its own folder, from `modules/*`, `components/` and `lib/`.
+  - A page must not import from another page's folder.
+  - `modules/*` must not import from `app/`, and modules must not import each other directly.
+  - `components/ui` and `lib` must not import from `app/` or `modules/`.
+- **Server Actions**: every `actions.ts` starts with `"use server"` and exports only async functions. Helpers (form parsing, origin, etc.) live in separate files without that directive.
+- **Create subfolders on demand**: do not add `components/`, `hooks/` or `types.ts` to a feature until it has something to put there.
 
 ### 2. Code Quality & Standards
 - **TypeScript**: No explicit or implicit `any`. Strive for exhaustive type coverage.
@@ -41,7 +52,8 @@ This file outlines the behavior, architecture rules, and development practices e
 ### 3. Verification & Safety
 - Before finalizing changes or completing tasks:
   1. Run `npm run lint` to ensure no linting or syntax regressions.
-  2. Run `npm run build` if major structural or type changes were introduced.
+  2. Run `npm run test` to run the Vitest suite.
+  3. Run `npm run build` if major structural or type changes were introduced.
 - Avoid introducing unnecessary dependencies when standard web APIs or simple utilities suffice.
 
 <!-- BEGIN:nextjs-agent-rules -->

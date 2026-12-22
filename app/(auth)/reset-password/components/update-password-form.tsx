@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Eye, EyeOff, KeyRound } from "lucide-react";
-import { updatePassword } from "@/app/(auth)/actions";
-import type { AuthState } from "@/lib/auth/types";
+import type { AuthState } from "@/modules/auth/types";
+import { updatePassword } from "../actions";
 
 const initial: AuthState = {};
 

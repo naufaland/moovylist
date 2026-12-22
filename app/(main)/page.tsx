@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { io } from "next/cache";
 import { Suspense } from "react";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { SignOutButton } from "@/components/sign-out-button";
 import { createClient } from "@/lib/supabase/server";
 
 async function SessionStatus() {

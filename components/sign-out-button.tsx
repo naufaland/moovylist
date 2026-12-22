@@ -1,4 +1,4 @@
-import { signOut } from "@/app/(auth)/actions";
+import { signOut } from "@/modules/auth/actions";
 
 export function SignOutButton() {
   return (

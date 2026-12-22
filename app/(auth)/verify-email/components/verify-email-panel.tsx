@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
-import { resendConfirmation } from "@/app/(auth)/actions";
-import type { AuthState } from "@/lib/auth/types";
+import { resendConfirmation } from "@/modules/auth/actions";
+import { FormAlert } from "@/modules/auth/components/fields";
+import type { AuthState } from "@/modules/auth/types";
 import { TextButton } from "@/components/ui/text-button";
 import { TextLink } from "@/components/ui/text-link";
-import { FormAlert } from "./fields";
 
 const COOLDOWN_SECONDS = 60;
 

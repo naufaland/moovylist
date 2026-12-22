@@ -2,11 +2,12 @@
 
 import { useActionState, useState } from "react";
 import { Lock, Mail } from "lucide-react";
-import { resendConfirmation, signIn } from "@/app/(auth)/actions";
-import type { AuthState } from "@/lib/auth/types";
+import { resendConfirmation } from "@/modules/auth/actions";
+import { Field, FormAlert, SubmitButton } from "@/modules/auth/components/fields";
+import type { AuthState } from "@/modules/auth/types";
 import { TextLink } from "@/components/ui/text-link";
 import { TextButton } from "@/components/ui/text-button";
-import { Field, FormAlert, SubmitButton } from "./fields";
+import { signIn } from "../actions";
 
 export function LoginForm({ next }: { next: string }) {
   const [state, action] = useActionState<AuthState, FormData>(signIn, {});
