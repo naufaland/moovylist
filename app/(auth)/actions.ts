@@ -115,11 +115,27 @@ export async function requestPasswordReset(
 
   const supabase = await createClient();
   const origin = await getOrigin();
-  await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${origin}/auth/callback?next=/reset-password`,
-  });
+  const { error } = await supabase.auth.resetPasswordForEmail(
+    parsed.data.email,
+    {
+      redirectTo: `${origin}/auth/callback?next=/reset-password`,
+    },
+  );
 
-  // Same message whether or not the email exists.
+  if (
+    error?.code === "over_email_send_rate_limit" ||
+    error?.code === "over_request_rate_limit"
+  ) {
+    return {
+      error: "Too many requests. Please wait a while and try again.",
+      values,
+    };
+  }
+
+  if (error) {
+    console.error("requestPasswordReset:", error.code, error.message);
+  }
+
   return {
     message: "If that email has an account, a reset link is on its way.",
     values,
