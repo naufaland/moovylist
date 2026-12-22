@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AuthShell, AuthCard } from "@/components/auth/auth-shell";
+import { AuthShell, AuthCard } from "@/modules/auth/components/auth-shell";
 
 export default function AuthCodeErrorPage() {
   return (
