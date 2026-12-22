@@ -2,7 +2,7 @@ import { io } from "next/cache";
 import { Suspense, type ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getOnboardingPath } from "@/lib/auth/profile";
+import { getOnboardingPath } from "@/modules/auth/onboarding";
 
 async function OnboardingGate({ children }: { children: ReactNode }) {
   await io();
