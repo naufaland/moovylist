@@ -63,13 +63,17 @@ export function RegisterForm() {
               I agree to the{" "}
               <Link
                 href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="underline-offset-4 hover:underline"
               >
                 Terms of Service
-              </Link>{" "}
-              and{" "}
+              </Link>
+              ...
               <Link
                 href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="underline-offset-4 hover:underline"
               >
                 Privacy Policy
