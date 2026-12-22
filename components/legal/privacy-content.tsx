@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { LegalPage } from "@/components/legal/legal-page";
-
-export const metadata: Metadata = { title: "Privacy Policy · Moovylist" };
-
-export default function PrivacyPage() {
+export function PrivacyContent() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 22, 2026">
+    <div className="flex flex-col gap-4 text-sm text-muted-foreground">
       <p>
         This policy is a draft placeholder. Replace this text with your reviewed
         Privacy Policy before launch.
@@ -19,6 +14,6 @@ export default function PrivacyPage() {
         Who can see it
       </h2>
       <p>Your profile and diary are private to your account.</p>
-    </LegalPage>
+    </div>
   );
 }
