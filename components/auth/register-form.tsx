@@ -54,11 +54,11 @@ export function RegisterForm() {
               id="terms"
               name="terms"
               required
-              className="size-[18px] rounded-[4px] border-input bg-input-background dark:bg-input-background"
+              className="size-4.5 rounded-lg border-input bg-input-background dark:bg-input-background"
             />
             <Label
               htmlFor="terms"
-              className="block text-sm font-normal leading-[21px] text-primary"
+              className="block text-sm font-normal leading-5.25 text-primary"
             >
               I agree to the{" "}
               <Link
