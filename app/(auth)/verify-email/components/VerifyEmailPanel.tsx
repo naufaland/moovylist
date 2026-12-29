@@ -34,7 +34,7 @@ export function VerifyEmailPanel({ email }: { email: string }) {
 
       <Link
         href="/login"
-        className="inline-flex h-[50px] w-full items-center justify-center rounded-control bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+        className="inline-flex h-12.5 w-full items-center justify-center rounded-control bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
       >
         Continue to sign in
       </Link>
