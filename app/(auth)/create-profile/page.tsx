@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AuthCard } from "@/modules/auth/components/auth-shell";
 import { safePostLoginPath } from "@/modules/auth/safe-next";
 import { createClient } from "@/lib/supabase/server";
-import { CreateProfileForm } from "./components/create-profile-form";
+import { CreateProfileForm } from "./components/CreateProfileForm";
 
 async function CreateProfileContent({
   searchParams,

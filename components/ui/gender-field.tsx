@@ -48,7 +48,7 @@ export function GenderField({
               aria-checked={selected}
               onClick={() => setValue(selected ? null : option.value)}
               className={cn(
-                "flex h-[46px] items-center gap-2.5 rounded-control border bg-input-background px-3.5 text-sm text-foreground transition",
+                "flex h-11.5 items-center gap-2.5 rounded-control border bg-input-background px-3.5 text-sm text-foreground transition",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
                 selected
                   ? "border-primary"

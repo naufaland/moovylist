@@ -1,11 +1,15 @@
 "use client";
 
 import { useActionState } from "react";
-import { Field, FormAlert, SubmitButton } from "@/modules/auth/components/fields";
+import {
+  Field,
+  FormAlert,
+  SubmitButton,
+} from "@/modules/auth/components/fields";
 import { createProfile } from "../actions";
 import type { ProfileState } from "../types";
-import { GenderField } from "./gender-field";
-import { DateField } from "./date-field";
+import { GenderField } from "../../../../components/ui/gender-field";
+import { DateField } from "../../../../components/ui/date";
 
 export function CreateProfileForm({
   maxDate,
