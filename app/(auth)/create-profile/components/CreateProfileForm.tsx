@@ -8,7 +8,7 @@ import {
 } from "@/modules/auth/components/fields";
 import { createProfile } from "../actions";
 import type { ProfileState } from "../types";
-import { GenderField } from "../../../../components/ui/gender-field";
+import { GenderField } from "../../../../components/custom/GenderField";
 import { DateField } from "../../../../components/ui/date";
 
 export function CreateProfileForm({

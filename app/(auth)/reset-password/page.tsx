@@ -1,6 +1,6 @@
 import { io } from "next/cache";
 import { Suspense } from "react";
-import { AuthCard } from "@/modules/auth/components/auth-shell";
+import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { createClient } from "@/lib/supabase/server";
 import { ResetRequestForm } from "./components/ResetRequestForm";
 import { UpdatePasswordForm } from "./components/UpdatePasswordForm";

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AuthCard } from "@/modules/auth/components/auth-shell";
+import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { CreateProfileForm } from "./components/CreateProfileForm";
 import { requireProfileSetup } from "./data";
 
