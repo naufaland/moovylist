@@ -1,5 +1,5 @@
 import type { TitleSummary } from "@/modules/titles/types";
-import { TitleCard } from "./TitleCard";
+import { TitleCard } from "../../../components/shared/card/TitleCard";
 
 const ITEM_VISIBILITY = [
   undefined,

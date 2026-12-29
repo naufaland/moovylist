@@ -5,3 +5,10 @@ export type AuthState = {
   values?: { email?: string };
   needsConfirmation?: boolean;
 };
+
+export type NavUser = {
+  email: string | null;
+  username: string | null;
+  displayName: string | null;
+  avatarUrl: string | null;
+};

@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { tmdb } from "@/utils/tmdb";
 import { toSummary } from "./mappers";
-import type { TitleSummary } from "./types";
+import type { TitleSummary } from "../types";
 
 export async function getTrendingSeriesThisWeek(): Promise<TitleSummary[]> {
   "use cache";

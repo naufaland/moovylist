@@ -15,7 +15,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/shared/InputGroup";
+} from "@/components/shared/input/InputGroup";
 
 type FieldProps = {
   label: string;

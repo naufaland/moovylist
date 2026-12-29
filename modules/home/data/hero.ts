@@ -2,17 +2,7 @@ import { cacheLife } from "next/cache";
 import { tmdb, tmdbJson } from "@/utils/tmdb";
 import { yearOf } from "@/utils/format";
 import { toSummary } from "./mappers";
-import type { TitleSummary } from "./types";
-import type { HeroTitle, MediaType } from "./types";
-
-export async function getTrendingThisWeek(): Promise<TitleSummary[]> {
-  "use cache";
-  cacheLife("hours");
-  const items = await tmdb("/trending/all/week");
-  return items
-    .filter((i) => i.media_type === "movie" || i.media_type === "tv")
-    .map((i) => toSummary(i, "movie"));
-}
+import type { HeroTitle, MediaType } from "../types";
 
 type TmdbDetail = {
   tagline?: string;
