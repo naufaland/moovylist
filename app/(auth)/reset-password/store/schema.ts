@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { password, PASSWORD_MISMATCH } from "@/modules/auth/schema";
+import { password, PASSWORD_MISMATCH } from "@/modules/auth/store/schema";
 
 export const updatePasswordSchema = z
   .object({ password, confirmPassword: z.string() })

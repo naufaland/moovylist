@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { email, password, PASSWORD_MISMATCH } from "@/modules/auth/schema";
+import {
+  email,
+  password,
+  PASSWORD_MISMATCH,
+} from "@/modules/auth/store/schema";
 
 const terms = z
   .string({ error: "You must accept the Terms and Privacy Policy." })

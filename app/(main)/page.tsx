@@ -1,23 +1,24 @@
 import { Suspense } from "react";
-import { getNavUser } from "@/modules/auth/data";
+import { getNavUser } from "@/modules/auth/store/data";
 
 import { HomeHero } from "./_components/HomeHero";
-import { TitleRowSkeleton } from "@/modules/titles/components/TitleRowSkeleton";
+import { TitleRowSkeleton } from "@/modules/home/components/TitleRowSkeleton";
 import { HomeHeroSkeleton } from "./_components/HomeHeroSkeleton";
-import { TabbedTitleRow } from "@/modules/titles/components/TabbedTitleRow";
-import { TitleCarousel } from "@/modules/titles/components/TitleCarousel";
-import { TitleRow } from "@/modules/titles/components/TitleRow";
-import { getHeroTitles, getTrendingThisWeek } from "@/modules/titles/titles";
+import { TabbedTitleRow } from "@/modules/home/components/TabbedTitleRow";
+import { TitleCarousel } from "@/modules/home/components/TitleCarousel";
+import { TitleRow } from "@/modules/home/components/TitleRow";
+import { getTrendingThisWeek } from "@/modules/home/data/trending";
+import { getHeroTitles } from "@/modules/home/data/hero";
 import {
   getNowPlaying,
   getTopRatedMovies,
   getTrendingMoviesThisWeek,
   getUpcoming,
-} from "@/modules/titles/movies";
+} from "@/modules/home/data/movies";
 import {
   getTopRatedSeries,
   getTrendingSeriesThisWeek,
-} from "@/modules/titles/series";
+} from "@/modules/home/data/series";
 
 async function HomeSections() {
   const [

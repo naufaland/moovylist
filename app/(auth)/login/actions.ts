@@ -4,11 +4,11 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { str } from "@/modules/auth/FormData";
-import { getOnboardingPath } from "@/modules/auth/onboarding";
-import { safePostLoginPath } from "@/modules/auth/SafeNext";
+import { str } from "@/utils/form";
+import { getOnboardingPath } from "@/modules/auth/store/data";
+import { safePostLoginPath } from "@/modules/auth/safe-next";
 import type { AuthState } from "@/modules/auth/types";
-import { signInSchema } from "./schema";
+import { signInSchema } from "./store/schema";
 
 export async function signIn(
   _prev: AuthState,

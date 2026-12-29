@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Mail } from "lucide-react";
 import type { AuthState } from "@/modules/auth/types";
-import { TextLink } from "@/components/shared/TextLink";
+import { TextLink } from "@/components/shared/navigation/TextLink";
 import { requestPasswordReset } from "../actions";
 
 const initial: AuthState = {};

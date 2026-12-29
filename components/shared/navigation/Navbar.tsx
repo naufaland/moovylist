@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NavLinks } from "@/components/shared/NavLinks";
+import { NavLinks } from "@/components/shared/navigation/NavLinks";
 import { SearchToggle } from "@/components/shared/SearchToggle";
 
 type NavbarProps = {

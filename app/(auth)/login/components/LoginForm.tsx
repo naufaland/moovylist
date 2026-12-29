@@ -9,8 +9,8 @@ import {
   SubmitButton,
 } from "@/modules/auth/components/fields";
 import type { AuthState } from "@/modules/auth/types";
-import { TextLink } from "@/components/shared/TextLink";
-import { TextButton } from "@/components/shared/TextButton";
+import { TextLink } from "@/components/shared/navigation/TextLink";
+import { TextButton } from "@/components/shared/button/TextButton";
 import { signIn } from "../actions";
 
 export function LoginForm({ next }: { next: string }) {

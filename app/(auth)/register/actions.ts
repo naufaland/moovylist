@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { str } from "@/modules/auth/FormData";
 import { getOrigin } from "@/modules/auth/origin";
 import type { AuthState } from "@/modules/auth/types";
-import { signUpSchema } from "./schema";
+import { signUpSchema } from "./store/schema";
 
 export async function signUp(
   _prev: AuthState,

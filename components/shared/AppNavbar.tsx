@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { Navbar } from "@/components/shared/Navbar";
+import { Navbar } from "@/components/shared/navigation/Navbar";
 import { AccountMenu } from "@/components/shared/AccountMenu";
-import { getNavUser } from "@/modules/auth/data";
+import { getNavUser } from "@/modules/auth/store/data";
 import { GuestActions } from "@/components/shared/GuestActions";
 
 async function NavbarActions() {

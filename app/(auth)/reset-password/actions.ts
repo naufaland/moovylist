@@ -6,9 +6,9 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { str } from "@/modules/auth/FormData";
 import { getOrigin } from "@/modules/auth/origin";
-import { resetRequestSchema } from "@/modules/auth/schema";
+import { resetRequestSchema } from "@/modules/auth/store/schema";
 import type { AuthState } from "@/modules/auth/types";
-import { updatePasswordSchema } from "./schema";
+import { updatePasswordSchema } from "./store/schema";
 
 export async function requestPasswordReset(
   _prev: AuthState,

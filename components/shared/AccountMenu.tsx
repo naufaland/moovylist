@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { signOut } from "@/modules/auth/actions";
-import type { NavUser } from "@/modules/auth/data";
+import type { NavUser } from "@/modules/auth/types";
 import {
   DropdownMenu,
   DropdownMenuContent,
