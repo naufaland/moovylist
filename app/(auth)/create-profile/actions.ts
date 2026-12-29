@@ -4,9 +4,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { str } from "@/modules/auth/FormData";
-import { safePostLoginPath } from "@/modules/auth/SafeNext";
-import { createProfileSchema } from "./schema";
+import { str } from "@/utils/form";
+import { safePostLoginPath } from "@/modules/auth/safe-next";
+import { createProfileSchema } from "./store/schema";
 import type { ProfileState } from "./types";
 
 export async function createProfile(

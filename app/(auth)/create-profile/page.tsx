@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { CreateProfileForm } from "./components/CreateProfileForm";
-import { requireProfileSetup } from "./data";
+import { requireProfileSetup } from "./store/data";
 
 async function CreateProfileContent({
   searchParams,

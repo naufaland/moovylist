@@ -5,8 +5,8 @@ import { useActionState, useEffect, useState } from "react";
 import { resendConfirmation } from "@/modules/auth/actions";
 import { FormAlert } from "@/modules/auth/components/fields";
 import type { AuthState } from "@/modules/auth/types";
-import { TextButton } from "@/components/shared/TextButton";
-import { TextLink } from "@/components/shared/TextLink";
+import { TextButton } from "@/components/shared/button/TextButton";
+import { TextLink } from "@/components/shared/navigation/TextLink";
 
 const COOLDOWN_SECONDS = 60;
 

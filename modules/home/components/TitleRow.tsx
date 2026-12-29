@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { TitleSummary } from "@/modules/titles/types";
+import type { TitleSummary } from "@/modules/home/types";
 import { TitleCarousel } from "./TitleCarousel";
 
 type TitleRowProps = {
