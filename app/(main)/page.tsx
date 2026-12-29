@@ -9,6 +9,8 @@ import {
   getTrendingThisWeek,
 } from "@/modules/titles/tmdb";
 import { HomeHero } from "./_components/HomeHero";
+import { TitleRowSkeleton } from "@/modules/titles/components/TitleRowSkeleton";
+import { HomeHeroSkeleton } from "./_components/HomeHeroSkeleton";
 
 async function HomeSections() {
   const [user, trending, nowPlaying, topMovies, topSeries] = await Promise.all([
@@ -57,14 +59,18 @@ async function Hero() {
 export default function HomePage() {
   return (
     <>
-      <Suspense
-        fallback={<div className="h-[85svh] max-h-225 min-h-140 bg-card" />}
-      >
+      <Suspense fallback={<HomeHeroSkeleton />}>
         <Hero />
       </Suspense>
       <div className="mx-auto w-full max-w-7xl space-y-12 px-6 py-10 md:px-10">
         <Suspense
-          fallback={<p className="text-sm text-muted-foreground">Loading…</p>}
+          fallback={
+            <>
+              <TitleRowSkeleton />
+              <TitleRowSkeleton />
+              <TitleRowSkeleton />
+            </>
+          }
         >
           <HomeSections />
         </Suspense>
