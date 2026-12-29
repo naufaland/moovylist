@@ -5,8 +5,10 @@ const PROTECTED_PREFIXES = [
   "/watchlist",
   "/diary",
   "/profile",
+  "/settings",
   "/create-profile",
 ];
+
 const GUEST_ONLY_PATHS = ["/login", "/register"];
 
 function matches(pathname: string, prefix: string) {
