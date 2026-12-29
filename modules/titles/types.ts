@@ -19,7 +19,8 @@ export type TitleSummary = {
   tmdbId: number;
   title: string;
   posterPath: string | null;
-  releaseYear: number | null;
+  releaseDate: string | null; // ISO "YYYY-MM-DD"
+  voteAverage?: number | null;
 };
 
 export type SearchResult = {

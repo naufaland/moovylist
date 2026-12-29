@@ -4,6 +4,7 @@ import { posterUrl } from "@/modules/titles/image";
 import { titleHref } from "@/modules/titles/paths";
 import type { TitleSummary, TitleUserState } from "@/modules/titles/types";
 import { TitleCardMenu } from "./TitleCardMenu";
+import { formatReleaseDate } from "@/utils/format";
 
 type TitleCardProps = {
   title: TitleSummary;
@@ -61,12 +62,12 @@ export function TitleCard({
         <div className="min-w-0">
           <Link
             href={href}
-            className="block text-sm leading-snug font-semibold wrap-break-words hover:underline"
+            className="block text-base leading-snug font-semibold wrap-break-words hover:underline"
           >
             {title.title}
           </Link>
-          <p className="truncate text-xs text-muted-foreground">
-            {title.releaseYear ?? "—"}
+          <p className="text-sm text-muted-foreground mt-2">
+            {formatReleaseDate(title.releaseDate) ?? "—"}
             {state?.inWatchlist ? (
               <span className="text-primary"> · In watchlist</span>
             ) : null}

@@ -1,50 +1,9 @@
-import "server-only";
 import { cacheLife } from "next/cache";
-import type { HeroTitle, MediaType, TitleSummary } from "./types";
-
-const TMDB_API = "https://api.themoviedb.org/3";
-
-type TmdbItem = {
-  id: number;
-  media_type?: string;
-  title?: string;
-  name?: string;
-  release_date?: string;
-  first_air_date?: string;
-  poster_path: string | null;
-  backdrop_path?: string | null;
-};
-
-async function tmdbJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${TMDB_API}${path}`, {
-    headers: {
-      Authorization: `Bearer ${process.env.TMDB_READ_ACCESS_TOKEN}`,
-      accept: "application/json",
-    },
-  });
-  if (!res.ok) throw new Error(`TMDB ${path} failed: ${res.status}`);
-  return (await res.json()) as T;
-}
-
-async function tmdb(path: string): Promise<TmdbItem[]> {
-  const data = await tmdbJson<{ results: TmdbItem[] }>(path);
-  return data.results;
-}
-
-function toSummary(item: TmdbItem, fallback: MediaType): TitleSummary {
-  const mediaType: MediaType =
-    item.media_type === "tv" || item.media_type === "movie"
-      ? item.media_type
-      : fallback;
-  const date = item.release_date || item.first_air_date;
-  return {
-    tmdbId: item.id,
-    mediaType,
-    title: item.title ?? item.name ?? "Untitled",
-    releaseYear: date ? Number(date.slice(0, 4)) : null,
-    posterPath: item.poster_path,
-  };
-}
+import { tmdb, tmdbJson } from "@/utils/tmdb";
+import { yearOf } from "@/utils/format";
+import { toSummary } from "./mappers";
+import type { TitleSummary } from "./types";
+import type { HeroTitle, MediaType } from "./types";
 
 export async function getTrendingThisWeek(): Promise<TitleSummary[]> {
   "use cache";
@@ -53,24 +12,6 @@ export async function getTrendingThisWeek(): Promise<TitleSummary[]> {
   return items
     .filter((i) => i.media_type === "movie" || i.media_type === "tv")
     .map((i) => toSummary(i, "movie"));
-}
-
-export async function getNowPlaying(): Promise<TitleSummary[]> {
-  "use cache";
-  cacheLife("hours");
-  return (await tmdb("/movie/now_playing")).map((i) => toSummary(i, "movie"));
-}
-
-export async function getTopRatedMovies(): Promise<TitleSummary[]> {
-  "use cache";
-  cacheLife("days");
-  return (await tmdb("/movie/top_rated")).map((i) => toSummary(i, "movie"));
-}
-
-export async function getTopRatedSeries(): Promise<TitleSummary[]> {
-  "use cache";
-  cacheLife("days");
-  return (await tmdb("/tv/top_rated")).map((i) => toSummary(i, "tv"));
 }
 
 type TmdbDetail = {
@@ -109,7 +50,8 @@ export async function getHeroTitles(): Promise<HeroTitle[]> {
     trending.map(async (item) => {
       const base = toSummary(item, "movie");
       const d = await tmdbJson<TmdbDetail>(
-        `/${base.mediaType}/${base.tmdbId}?append_to_response=videos`,
+        `/${base.mediaType}/${base.tmdbId}`,
+        { append_to_response: "videos" },
       );
       const trailers = d.videos.results.filter(
         (v) => v.site === "YouTube" && v.type === "Trailer",
@@ -123,7 +65,7 @@ export async function getHeroTitles(): Promise<HeroTitle[]> {
         tagline: d.tagline || null,
         overview: d.overview,
         rating: Math.round(d.vote_average * 10) / 10,
-        year: base.releaseYear,
+        year: yearOf(base.releaseDate),
         durationLabel: durationLabel(base.mediaType, d),
         genres: d.genres.map((g) => g.name).slice(0, 3),
         backdropPath: item.backdrop_path as string,

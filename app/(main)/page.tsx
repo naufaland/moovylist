@@ -1,49 +1,120 @@
 import { Suspense } from "react";
 import { getNavUser } from "@/modules/auth/data";
+
+import { HomeHero } from "./_components/HomeHero";
+import { TitleRowSkeleton } from "@/modules/titles/components/TitleRowSkeleton";
+import { HomeHeroSkeleton } from "./_components/HomeHeroSkeleton";
+import { TabbedTitleRow } from "@/modules/titles/components/TabbedTitleRow";
+import { TitleCarousel } from "@/modules/titles/components/TitleCarousel";
 import { TitleRow } from "@/modules/titles/components/TitleRow";
+import { getHeroTitles, getTrendingThisWeek } from "@/modules/titles/titles";
 import {
-  getHeroTitles,
   getNowPlaying,
   getTopRatedMovies,
+  getTrendingMoviesThisWeek,
+  getUpcoming,
+} from "@/modules/titles/movies";
+import {
   getTopRatedSeries,
-  getTrendingThisWeek,
-} from "@/modules/titles/tmdb";
-import { HomeHero } from "./_components/HomeHero";
+  getTrendingSeriesThisWeek,
+} from "@/modules/titles/series";
 
 async function HomeSections() {
-  const [user, trending, nowPlaying, topMovies, topSeries] = await Promise.all([
+  const [
+    user,
+    trending,
+    trendingMovies,
+    trendingSeries,
+    nowPlaying,
+    topMovies,
+    topSeries,
+    upcoming,
+  ] = await Promise.all([
     getNavUser(),
     getTrendingThisWeek(),
+    getTrendingMoviesThisWeek(),
+    getTrendingSeriesThisWeek(),
     getNowPlaying(),
     getTopRatedMovies(),
     getTopRatedSeries(),
+    getUpcoming(),
   ]);
   const isSignedIn = Boolean(user);
 
+  const topAll = [...topMovies, ...topSeries].sort(
+    (a, b) => (b.voteAverage ?? 0) - (a.voteAverage ?? 0),
+  );
+
   return (
     <>
-      <TitleRow
+      <TabbedTitleRow
         heading="Trending This Week"
-        titles={trending}
-        isSignedIn={isSignedIn}
+        tabs={[
+          {
+            value: "all",
+            label: "All",
+            content: (
+              <TitleCarousel titles={trending} isSignedIn={isSignedIn} />
+            ),
+          },
+          {
+            value: "movies",
+            label: "Movies",
+            seeAllHref: "/movies",
+            content: (
+              <TitleCarousel titles={trendingMovies} isSignedIn={isSignedIn} />
+            ),
+          },
+          {
+            value: "series",
+            label: "Series",
+            seeAllHref: "/series",
+            content: (
+              <TitleCarousel titles={trendingSeries} isSignedIn={isSignedIn} />
+            ),
+          },
+        ]}
       />
+
       <TitleRow
         heading="Now Playing"
         titles={nowPlaying}
         isSignedIn={isSignedIn}
         seeAllHref="/movies"
       />
+
+      <TabbedTitleRow
+        heading="Top Rated"
+        tabs={[
+          {
+            value: "all",
+            label: "All",
+            content: <TitleCarousel titles={topAll} isSignedIn={isSignedIn} />,
+          },
+          {
+            value: "movies",
+            label: "Movies",
+            seeAllHref: "/movies",
+            content: (
+              <TitleCarousel titles={topMovies} isSignedIn={isSignedIn} />
+            ),
+          },
+          {
+            value: "series",
+            label: "Series",
+            seeAllHref: "/series",
+            content: (
+              <TitleCarousel titles={topSeries} isSignedIn={isSignedIn} />
+            ),
+          },
+        ]}
+      />
+
       <TitleRow
-        heading="Top Rated Movies"
-        titles={topMovies}
+        heading="Upcoming"
+        titles={upcoming}
         isSignedIn={isSignedIn}
         seeAllHref="/movies"
-      />
-      <TitleRow
-        heading="Top Rated Series"
-        titles={topSeries}
-        isSignedIn={isSignedIn}
-        seeAllHref="/series"
       />
     </>
   );
@@ -57,14 +128,18 @@ async function Hero() {
 export default function HomePage() {
   return (
     <>
-      <Suspense
-        fallback={<div className="h-[85svh] max-h-225 min-h-140 bg-card" />}
-      >
+      <Suspense fallback={<HomeHeroSkeleton />}>
         <Hero />
       </Suspense>
-      <div className="mx-auto w-full max-w-7xl space-y-12 px-6 py-10 md:px-10">
+      <div className="mx-auto w-full space-y-12 px-6 py-10 md:px-10">
         <Suspense
-          fallback={<p className="text-sm text-muted-foreground">Loading…</p>}
+          fallback={
+            <>
+              <TitleRowSkeleton />
+              <TitleRowSkeleton />
+              <TitleRowSkeleton />
+            </>
+          }
         >
           <HomeSections />
         </Suspense>
