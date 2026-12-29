@@ -2,7 +2,7 @@ export function HomeHeroSkeleton() {
   return (
     <section
       aria-hidden
-      className="relative h-[85svh] max-h-[900px] min-h-[560px] w-full overflow-hidden bg-card"
+      className="relative h-[85svh] max-h-225 min-h-140 w-full overflow-hidden bg-card"
     >
       <div className="absolute inset-0 animate-pulse bg-muted/40" />
       <div className="absolute inset-0 bg-linear-to-r from-background via-background/60 to-transparent" />
