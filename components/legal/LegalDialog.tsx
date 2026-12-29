@@ -10,8 +10,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { TextButton } from "@/components/ui/text-button";
-import { TermsContent } from "./terms-content";
-import { PrivacyContent } from "./privacy-content";
+import { TermsContent } from "./TermsContent";
+import { PrivacyContent } from "./PrivacyContent";
 
 const DOCS = {
   terms: { title: "Terms of Service", Content: TermsContent },

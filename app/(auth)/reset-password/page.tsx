@@ -2,8 +2,8 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import { AuthCard } from "@/modules/auth/components/auth-shell";
 import { createClient } from "@/lib/supabase/server";
-import { ResetRequestForm } from "./components/reset-request-form";
-import { UpdatePasswordForm } from "./components/update-password-form";
+import { ResetRequestForm } from "./components/ResetRequestForm";
+import { UpdatePasswordForm } from "./components/UpdatePasswordForm";
 
 async function ResetContent() {
   await io();

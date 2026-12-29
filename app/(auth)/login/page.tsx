@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { AuthCard } from "@/modules/auth/components/auth-shell";
 import { safeNextPath } from "@/modules/auth/safe-next";
-import { LoginForm } from "./components/login-form";
+import { LoginForm } from "./components/LoginForm";
 
 async function LoginContent({
   searchParams,

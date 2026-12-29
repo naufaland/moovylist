@@ -1,5 +1,5 @@
 import { AuthCard } from "@/modules/auth/components/auth-shell";
-import { RegisterForm } from "./components/register-form";
+import { RegisterForm } from "./components/RegisterForm";
 
 export default function RegisterPage() {
   return (
