@@ -2,7 +2,7 @@ import "server-only";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { safePostLoginPath } from "@/modules/auth/safe-next";
+import { safePostLoginPath } from "@/modules/auth/SafeNext";
 
 export async function requireProfileSetup(next?: string) {
   await io();

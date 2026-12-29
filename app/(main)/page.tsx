@@ -1,40 +1,74 @@
-import Link from "next/link";
-import { io } from "next/cache";
 import { Suspense } from "react";
-import { SignOutButton } from "@/components/sign-out-button";
-import { createClient } from "@/lib/supabase/server";
+import { getNavUser } from "@/modules/auth/data";
+import { TitleRow } from "@/modules/titles/components/TitleRow";
+import {
+  getHeroTitles,
+  getNowPlaying,
+  getTopRatedMovies,
+  getTopRatedSeries,
+  getTrendingThisWeek,
+} from "@/modules/titles/tmdb";
+import { HomeHero } from "./_components/HomeHero";
 
-async function SessionStatus() {
-  await io();
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+async function HomeSections() {
+  const [user, trending, nowPlaying, topMovies, topSeries] = await Promise.all([
+    getNavUser(),
+    getTrendingThisWeek(),
+    getNowPlaying(),
+    getTopRatedMovies(),
+    getTopRatedSeries(),
+  ]);
+  const isSignedIn = Boolean(user);
 
-  return user ? (
+  return (
     <>
-      <p className="text-sm">Signed in as {user.email}</p>
-      <SignOutButton />
+      <TitleRow
+        heading="Trending This Week"
+        titles={trending}
+        isSignedIn={isSignedIn}
+      />
+      <TitleRow
+        heading="Now Playing"
+        titles={nowPlaying}
+        isSignedIn={isSignedIn}
+        seeAllHref="/movies"
+      />
+      <TitleRow
+        heading="Top Rated Movies"
+        titles={topMovies}
+        isSignedIn={isSignedIn}
+        seeAllHref="/movies"
+      />
+      <TitleRow
+        heading="Top Rated Series"
+        titles={topSeries}
+        isSignedIn={isSignedIn}
+        seeAllHref="/series"
+      />
     </>
-  ) : (
-    <div className="flex gap-4 text-sm">
-      <Link href="/login" className="underline">
-        Sign in
-      </Link>
-      <Link href="/register" className="underline">
-        Register
-      </Link>
-    </div>
   );
 }
 
-export default function Home() {
+async function Hero() {
+  const titles = await getHeroTitles();
+  return <HomeHero titles={titles} />;
+}
+
+export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6">
-      <h1 className="text-2xl font-semibold">Moovylist</h1>
-      <Suspense fallback={<p className="text-sm">Loading…</p>}>
-        <SessionStatus />
+    <>
+      <Suspense
+        fallback={<div className="h-[85svh] max-h-225 min-h-140 bg-card" />}
+      >
+        <Hero />
       </Suspense>
-    </main>
+      <div className="mx-auto w-full max-w-7xl space-y-12 px-6 py-10 md:px-10">
+        <Suspense
+          fallback={<p className="text-sm text-muted-foreground">Loading…</p>}
+        >
+          <HomeSections />
+        </Suspense>
+      </div>
+    </>
   );
 }

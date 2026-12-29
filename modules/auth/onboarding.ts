@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { safePostLoginPath } from "./safe-next";
+import { safePostLoginPath } from "./SafeNext";
 
 export async function getOnboardingPath(
   supabase: SupabaseClient,

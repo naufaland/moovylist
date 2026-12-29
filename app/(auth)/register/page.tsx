@@ -1,4 +1,4 @@
-import { AuthCard } from "@/modules/auth/components/auth-shell";
+import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { RegisterForm } from "./components/RegisterForm";
 
 export default function RegisterPage() {

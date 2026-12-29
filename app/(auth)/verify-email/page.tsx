@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
-import { AuthCard } from "@/modules/auth/components/auth-shell";
+import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { VerifyEmailPanel } from "./components/VerifyEmailPanel";
 
 async function VerifyContent({

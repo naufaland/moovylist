@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { TextButton } from "@/components/ui/text-button";
+import { TextButton } from "@/components/shared/TextButton";
 import { TermsContent } from "./TermsContent";
 import { PrivacyContent } from "./PrivacyContent";
 

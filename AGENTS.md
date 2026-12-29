@@ -5,6 +5,7 @@ This file outlines the behavior, architecture rules, and development practices e
 ---
 
 ## 🎯 Repository Purpose
+
 **Moovylist** is a personal movie journal: discover films, keep a private watchlist, and log viewing experiences. It aims to deliver a fast, responsive, and visually polished experience.
 
 ---
@@ -25,12 +26,13 @@ This file outlines the behavior, architecture rules, and development practices e
 ## 📋 Agent Rules & Guidelines
 
 ### 1. Architectural Principles
+
 - **Server Components by Default**: Default to React Server Components. Use `'use client'` only when client-side interactivity, state, or browser APIs are required.
 - **Folder structure** (see `CLAUDE.md` for the full tree):
-  - Page-specific code lives next to its route in `app/<group>/<page>/`: `page.tsx`, `actions.ts`, `schema.ts`, `types.ts`, plus `components/` and `hooks/` only when needed.
+  - Page-specific code lives next to its route in `app/<group>/<page>/`: `page.tsx`, `actions.ts`, `schema.ts`, `types.ts`, `data.ts` (data loading and redirects), plus `components/` and `hooks/` only when needed. Keep `page.tsx` limited to UI composition.
   - Code shared by several auth pages, or used outside the `(auth)` group, lives in `modules/auth/`.
   - Domain modules (movies, watchlist, diary) live in `modules/<name>/` with `components/`, `actions.ts`, `schema.ts` and `types.ts`. `app/` only assembles them.
-  - UI primitives go into `components/ui/`. Components shared across modules go into `components/`.
+  - Generated shadcn primitives go into `components/ui/` and must not be edited by hand. Our own components shared across pages or modules go into `components/shared/`. Legal content (terms, privacy) stays in `components/legal/`.
   - Infrastructure (Supabase clients, session helper, utilities) belongs in `lib/`.
 - **Import boundaries**:
   - A page may import from its own folder, from `modules/*`, `components/` and `lib/`.
@@ -41,6 +43,7 @@ This file outlines the behavior, architecture rules, and development practices e
 - **Create subfolders on demand**: do not add `components/`, `hooks/` or `types.ts` to a feature until it has something to put there.
 
 ### 2. Code Quality & Standards
+
 - **TypeScript**: No explicit or implicit `any`. Strive for exhaustive type coverage.
 - **Error Handling**: Gracefully handle failed API calls, missing poster images, or network errors with fallback UI and error boundaries.
 - **Images**: Always use `next/image` with fallback handling for broken or missing movie posters.
@@ -50,6 +53,7 @@ This file outlines the behavior, architecture rules, and development practices e
   - Responsive layouts optimized for mobile, tablet, and desktop.
 
 ### 3. Verification & Safety
+
 - Before finalizing changes or completing tasks:
   1. Run `npm run lint` to ensure no linting or syntax regressions.
   2. Run `npm run test` to run the Vitest suite.

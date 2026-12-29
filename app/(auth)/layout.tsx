@@ -1,4 +1,4 @@
-import { AuthShell } from "@/modules/auth/components/auth-shell";
+import { AuthShell } from "@/modules/auth/components/AuthShell";
 
 export default function AuthLayout({
   children,

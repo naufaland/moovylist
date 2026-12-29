@@ -3,10 +3,14 @@
 import { useActionState, useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { resendConfirmation } from "@/modules/auth/actions";
-import { Field, FormAlert, SubmitButton } from "@/modules/auth/components/fields";
+import {
+  Field,
+  FormAlert,
+  SubmitButton,
+} from "@/modules/auth/components/fields";
 import type { AuthState } from "@/modules/auth/types";
-import { TextLink } from "@/components/ui/text-link";
-import { TextButton } from "@/components/ui/text-button";
+import { TextLink } from "@/components/shared/TextLink";
+import { TextButton } from "@/components/shared/TextButton";
 import { signIn } from "../actions";
 
 export function LoginForm({ next }: { next: string }) {
