@@ -32,7 +32,7 @@ This file outlines the behavior, architecture rules, and development practices e
   - Page-specific code lives next to its route in `app/<group>/<page>/`: `page.tsx`, `actions.ts`, `schema.ts`, `types.ts`, `data.ts` (data loading and redirects), plus `components/` and `hooks/` only when needed. Keep `page.tsx` limited to UI composition.
   - Code shared by several auth pages, or used outside the `(auth)` group, lives in `modules/auth/`.
   - Domain modules (movies, watchlist, diary) live in `modules/<name>/` with `components/`, `actions.ts`, `schema.ts` and `types.ts`. `app/` only assembles them.
-  - Generated shadcn primitives go into `components/ui/` and must not be edited by hand. Our own components shared across pages or modules go into `components/custom/`. Legal content (terms, privacy) stays in `components/legal/`.
+  - Generated shadcn primitives go into `components/ui/` and must not be edited by hand. Our own components shared across pages or modules go into `components/shared/`. Legal content (terms, privacy) stays in `components/legal/`.
   - Infrastructure (Supabase clients, session helper, utilities) belongs in `lib/`.
 - **Import boundaries**:
   - A page may import from its own folder, from `modules/*`, `components/` and `lib/`.

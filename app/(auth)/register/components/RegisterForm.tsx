@@ -10,7 +10,7 @@ import {
 import type { AuthState } from "@/modules/auth/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { TextLink } from "@/components/custom/TextLink";
+import { TextLink } from "@/components/shared/TextLink";
 import { LegalDialog } from "@/components/legal/LegalDialog";
 import { signUp } from "../actions";
 

@@ -71,7 +71,7 @@ moovylist/
 │   └── movies/, watchlist/, diary/   # Planned domain modules (components/, actions.ts, schema.ts, types.ts)
 ├── components/
 │   ├── ui/                       # shadcn primitives only (generated; kebab-case)
-│   ├── custom/                   # Our own shared UI components (PascalCase)
+│   ├── shared/                   # Our own shared UI components (PascalCase)
 │   ├── legal/                    # Terms and privacy dialog/content
 │   └── providers.tsx
 ├── lib/
