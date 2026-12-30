@@ -27,7 +27,6 @@ function durationLabel(mediaType: MediaType, d: TmdbDetail) {
 
 export async function getHeroTitles(): Promise<HeroTitle[]> {
   "use cache";
-  cacheLife("hours");
 
   const trending = (await tmdb("/trending/all/week"))
     .filter(
@@ -36,7 +35,7 @@ export async function getHeroTitles(): Promise<HeroTitle[]> {
     )
     .slice(0, 6);
 
-  return Promise.all(
+  const settled = await Promise.allSettled(
     trending.map(async (item) => {
       const base = toSummary(item, "movie");
       const d = await tmdbJson<TmdbDetail>(
@@ -63,4 +62,15 @@ export async function getHeroTitles(): Promise<HeroTitle[]> {
       } satisfies HeroTitle;
     }),
   );
+
+  const titles = settled.flatMap((r) =>
+    r.status === "fulfilled" ? [r.value] : [],
+  );
+  if (titles.length === 0) throw new Error("No hero titles could be loaded");
+
+  // An incomplete result is cached briefly so the missing titles return soon.
+  if (titles.length < trending.length) cacheLife("minutes");
+  else cacheLife("hours");
+
+  return titles;
 }
