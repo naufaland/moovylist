@@ -18,7 +18,10 @@ export function TabbedTitleRow({
   heading: string;
   tabs: TitleTab[];
 }) {
-  const [value, setValue] = useState(tabs[0].value);
+  const [value, setValue] = useState(tabs[0]?.value);
+
+  if (tabs.length === 0) return null;
+
   const index = Math.max(
     0,
     tabs.findIndex((t) => t.value === value),
@@ -60,11 +63,11 @@ export function TabbedTitleRow({
                 key={t.value}
                 type="button"
                 role="tab"
-                aria-selected={t.value === value}
+                aria-selected={t.value === current.value}
                 onClick={() => setValue(t.value)}
                 className={cn(
                   "relative z-10 w-20 rounded-full py-1 text-center text-sm font-medium transition-colors duration-300 motion-reduce:transition-none",
-                  t.value === value
+                  t.value === current.value
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
                 )}
@@ -78,7 +81,7 @@ export function TabbedTitleRow({
 
       <div className="grid grid-cols-1">
         {tabs.map((t) => {
-          const active = t.value === value;
+          const active = t.value === current.value;
           return (
             <div
               key={t.value}
