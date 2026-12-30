@@ -8,8 +8,8 @@ import {
 } from "@/modules/auth/components/fields";
 import { createProfile } from "../actions";
 import type { ProfileState } from "../types";
-import { GenderField } from "../../../../components/shared/input/GenderField";
-import { DateField } from "../../../../components/ui/date";
+import { GenderField } from "@/components/shared/input/GenderField";
+import { DateField } from "@/components/shared/input/DateField";
 
 export function CreateProfileForm({
   maxDate,

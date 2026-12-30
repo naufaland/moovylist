@@ -13,7 +13,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/components/shared/input/InputGroup";
+} from "@/components/ui/input-group";
 import {
   Popover,
   PopoverContent,

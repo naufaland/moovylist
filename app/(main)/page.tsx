@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { TitleRowSkeleton } from "@/modules/home/components/TitleRowSkeleton";
 import { getHeroTitles } from "@/modules/home/data/hero";
-import { safeLoad } from "@/utils/safe-load";
-import { HomeHero } from "./_components/HomeHero";
-import { HomeHeroSkeleton } from "./_components/HomeHeroSkeleton";
+import { safeLoad } from "@/lib/safe-load";
+import { HomeHero } from "./components/HomeHero";
+import { HomeHeroSkeleton } from "./components/HomeHeroSkeleton";
 import {
   HomeSectionsGuard,
   NowPlayingSection,
@@ -11,7 +11,7 @@ import {
   TopRatedSection,
   TrendingSection,
   UpcomingSection,
-} from "./_components/HomeSections";
+} from "./components/HomeSections";
 
 async function Hero() {
   const titles = await safeLoad("hero", getHeroTitles, []);

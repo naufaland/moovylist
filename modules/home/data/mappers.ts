@@ -1,4 +1,4 @@
-import type { TmdbItem } from "@/utils/tmdb";
+import type { TmdbItem } from "@/lib/tmdb";
 import type { MediaType, TitleSummary } from "../types";
 
 export function toSummary(item: TmdbItem, fallback: MediaType): TitleSummary {

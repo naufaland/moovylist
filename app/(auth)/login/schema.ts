@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { email } from "@/modules/auth/store/schema";
+import { email } from "@/modules/auth/schema";
 
 export const signInSchema = z.object({
   email,

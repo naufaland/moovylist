@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { str } from "@/utils/form";
 import { safePostLoginPath } from "@/modules/auth/safe-next";
-import { createProfileSchema } from "./store/schema";
+import { createProfileSchema } from "./schema";
 import type { ProfileState } from "./types";
 
 export async function createProfile(

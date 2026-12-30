@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Info, Play, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { backdropUrl } from "@/modules/home/store/image";
-import { titleHref } from "@/modules/home/store/paths";
+import { backdropUrl } from "@/modules/home/image";
+import { titleHref } from "@/modules/home/paths";
 import type { HeroTitle } from "@/modules/home/types";
 
 const INTERVAL_MS = 8000;

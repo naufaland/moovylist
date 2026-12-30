@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { posterUrl } from "@/modules/home/store/image";
-import { titleHref } from "@/modules/home/store/paths";
+import { posterUrl } from "@/modules/home/image";
+import { titleHref } from "@/modules/home/paths";
 import type { TitleSummary, TitleUserState } from "@/modules/home/types";
 import { TitleCardMenu } from "./TitleCardMenu";
 import { formatReleaseDate } from "@/utils/format";

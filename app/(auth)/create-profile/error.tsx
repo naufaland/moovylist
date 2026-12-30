@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { SignOutButton } from "@/components/shared/button/SignOutButton";
+import { SignOutButton } from "@/modules/auth/components/SignOutButton";
 import { TextButton } from "@/components/shared/button/TextButton";
 import { AuthCard } from "@/modules/auth/components/AuthShell";
 

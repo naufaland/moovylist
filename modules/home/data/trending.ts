@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { tmdb } from "@/utils/tmdb";
+import { tmdb } from "@/lib/tmdb";
 import { toSummary } from "./mappers";
 import type { TitleSummary } from "../types";
 
