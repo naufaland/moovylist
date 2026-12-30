@@ -4,7 +4,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="fixed inset-0 overflow-hidden bg-background">
       <Image
-        src="/images/auth-bg.png"
+        src="/images/auth-bg.webp"
         alt=""
         fill
         priority

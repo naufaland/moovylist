@@ -11,4 +11,5 @@ export type NavUser = {
   username: string | null;
   displayName: string | null;
   avatarUrl: string | null;
+  needsOnboarding: boolean;
 };

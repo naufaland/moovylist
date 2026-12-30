@@ -9,15 +9,15 @@ export async function requireProfileSetup(next?: string) {
   const nextPath = safePostLoginPath(next);
 
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login?next=/create-profile");
+  // Same check as proxy.ts, so the two never redirect back and forth.
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+  if (!userId) redirect("/login?next=/create-profile");
 
   const { data: profile } = await supabase
     .from("profiles")
     .select("onboarded_at")
-    .eq("id", user.id)
+    .eq("id", userId)
     .maybeSingle();
   if (profile?.onboarded_at) redirect(nextPath);
 

@@ -19,6 +19,15 @@ export function TabbedTitleRow({
   tabs: TitleTab[];
 }) {
   const [value, setValue] = useState(tabs[0]?.value);
+  // Tabs opened so far. The rest stay empty so their posters are not requested.
+  const [opened, setOpened] = useState<ReadonlySet<string>>(
+    () => new Set(tabs.slice(0, 1).map((t) => t.value)),
+  );
+
+  const select = (v: string) => {
+    setValue(v);
+    setOpened((prev) => (prev.has(v) ? prev : new Set(prev).add(v)));
+  };
 
   if (tabs.length === 0) return null;
 
@@ -64,7 +73,7 @@ export function TabbedTitleRow({
                 type="button"
                 role="tab"
                 aria-selected={t.value === current.value}
-                onClick={() => setValue(t.value)}
+                onClick={() => select(t.value)}
                 className={cn(
                   "relative z-10 w-20 rounded-full py-1 text-center text-sm font-medium transition-colors duration-300 motion-reduce:transition-none",
                   t.value === current.value
@@ -93,7 +102,7 @@ export function TabbedTitleRow({
                 active ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              {t.content}
+              {active || opened.has(t.value) ? t.content : null}
             </div>
           );
         })}

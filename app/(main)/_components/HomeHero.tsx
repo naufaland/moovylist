@@ -14,6 +14,11 @@ const INTERVAL_MS = 8000;
 export function HomeHero({ titles }: { titles: HeroTitle[] }) {
   const [index, setIndex] = useState(0);
   const [trailer, setTrailer] = useState<HeroTitle | null>(null);
+  // Slides whose backdrop has finished loading, successfully or not.
+  const [settled, setSettled] = useState<ReadonlySet<number>>(new Set());
+
+  const markSettled = (i: number) =>
+    setSettled((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
 
   useEffect(() => {
     if (trailer || titles.length < 2) return;
@@ -26,10 +31,15 @@ export function HomeHero({ titles }: { titles: HeroTitle[] }) {
 
   if (titles.length === 0) return null;
 
+  const nextIndex = (index + 1) % titles.length;
+
   return (
     <section className="relative h-[85svh] max-h-225 min-h-140 w-full overflow-hidden">
       {titles.map((t, i) => {
         const active = i === index;
+        // Load the active backdrop first, then the next one. Loaded ones stay.
+        const showBackdrop =
+          active || settled.has(i) || (i === nextIndex && settled.has(index));
         const meta = [t.year, t.durationLabel, t.genres.join(", ")].filter(
           Boolean,
         );
@@ -42,15 +52,19 @@ export function HomeHero({ titles }: { titles: HeroTitle[] }) {
               active ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
-            <Image
-              src={backdropUrl(t.backdropPath)}
-              alt=""
-              fill
-              priority={i === 0}
-              quality={90}
-              sizes="100vw"
-              className="object-cover object-top"
-            />
+            {showBackdrop ? (
+              <Image
+                src={backdropUrl(t.backdropPath)}
+                alt=""
+                fill
+                priority={i === 0}
+                quality={90}
+                sizes="100vw"
+                onLoad={() => markSettled(i)}
+                onError={() => markSettled(i)}
+                className="object-cover object-top"
+              />
+            ) : null}
             <div className="absolute inset-0 bg-linear-to-r from-background via-background/60 to-transparent" />
             <div
               aria-hidden
