@@ -5,8 +5,13 @@ import { createClient } from "@/lib/supabase/server";
 import { ResetRequestForm } from "./components/ResetRequestForm";
 import { UpdatePasswordForm } from "./components/UpdatePasswordForm";
 
-async function ResetContent() {
+type ResetPasswordPageProps = {
+  searchParams: Promise<{ expired?: string }>;
+};
+
+async function ResetContent({ searchParams }: ResetPasswordPageProps) {
   await io();
+  const { expired } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -30,15 +35,17 @@ async function ResetContent() {
       title="Reset your password"
       description="Enter your email and we'll send reset instructions."
     >
-      <ResetRequestForm />
+      <ResetRequestForm expired={expired === "1"} />
     </AuthCard>
   );
 }
 
-export default function ResetPasswordPage() {
+export default function ResetPasswordPage({
+  searchParams,
+}: ResetPasswordPageProps) {
   return (
     <Suspense fallback={null}>
-      <ResetContent />
+      <ResetContent searchParams={searchParams} />
     </Suspense>
   );
 }

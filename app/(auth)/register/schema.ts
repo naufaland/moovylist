@@ -3,7 +3,7 @@ import {
   email,
   password,
   PASSWORD_MISMATCH,
-} from "@/modules/auth/store/schema";
+} from "@/modules/auth/schema";
 
 const terms = z
   .string({ error: "You must accept the Terms and Privacy Policy." })

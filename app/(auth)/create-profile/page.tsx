@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { SignOutButton } from "@/components/shared/button/SignOutButton";
+import { SignOutButton } from "@/modules/auth/components/SignOutButton";
 import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { CreateProfileForm } from "./components/CreateProfileForm";
-import { requireProfileSetup } from "./store/data";
+import { requireProfileSetup } from "./data";
 
 async function CreateProfileContent({
   searchParams,

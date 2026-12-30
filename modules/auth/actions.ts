@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getOrigin } from "./server";
-import { resetRequestSchema } from "./store/schema";
+import { resetRequestSchema } from "./schema";
 import type { AuthState } from "./types";
 
 export async function signOut() {

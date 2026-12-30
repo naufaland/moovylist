@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getNavUser } from "@/modules/auth/store/data";
+import { getNavUser } from "@/modules/auth/data";
 
 /** Sends signed-in users without a completed profile to /create-profile. */
 export async function OnboardingGate() {

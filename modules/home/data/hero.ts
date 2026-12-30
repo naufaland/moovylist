@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { tmdb, tmdbJson } from "@/utils/tmdb";
+import { tmdb, tmdbJson } from "@/lib/tmdb";
 import { yearOf } from "@/utils/format";
 import { toSummary } from "./mappers";
 import type { HeroTitle, MediaType } from "../types";

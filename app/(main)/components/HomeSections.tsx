@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
-import { getNavUser } from "@/modules/auth/store/data";
+import { getNavUser } from "@/modules/auth/data";
 import {
   TabbedTitleRow,
   type TitleTab,
@@ -22,7 +22,7 @@ import {
 } from "@/modules/home/data/series";
 import { getTrendingThisWeek } from "@/modules/home/data/trending";
 import type { TitleSummary } from "@/modules/home/types";
-import { safeLoad } from "@/utils/safe-load";
+import { safeLoad } from "@/lib/safe-load";
 
 /** Runs once per request, even when a section and the guard both call it. */
 function sectionLoader(label: string, load: () => Promise<TitleSummary[]>) {

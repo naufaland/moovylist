@@ -6,7 +6,7 @@ This file outlines the behavior, architecture rules, and development practices e
 
 ## 🎯 Repository Purpose
 
-**Moovylist** is a personal movie journal: discover films, keep a private watchlist, and log viewing experiences. It aims to deliver a fast, responsive, and visually polished experience.
+**Moovylist** is a personal movie journal: discover films and TV series, keep a private watchlist, and log viewing experiences. It aims to deliver a fast, responsive, and visually polished experience.
 
 ---
 
@@ -31,14 +31,16 @@ This file outlines the behavior, architecture rules, and development practices e
 - **Folder structure** (see `CLAUDE.md` for the full tree):
   - Page-specific code lives next to its route in `app/<group>/<page>/`: `page.tsx`, `actions.ts`, `schema.ts`, `types.ts`, `data.ts` (data loading and redirects), plus `components/` and `hooks/` only when needed. Keep `page.tsx` limited to UI composition.
   - Code shared by several auth pages, or used outside the `(auth)` group, lives in `modules/auth/`.
-  - Domain modules (movies, watchlist, diary) live in `modules/<name>/` with `components/`, `actions.ts`, `schema.ts` and `types.ts`. `app/` only assembles them.
+  - Title cards, rows and TMDB data live in `modules/home/`, and the Movies and Series pages reuse them from there.
+  - Other domain modules (watchlist, diary) live in `modules/<name>/` with `components/`, `actions.ts`, `schema.ts` and `types.ts`. `app/` only assembles them.
   - Generated shadcn primitives go into `components/ui/` and must not be edited by hand. Our own components shared across pages or modules go into `components/shared/`. Legal content (terms, privacy) stays in `components/legal/`.
-  - Infrastructure (Supabase clients, session helper, utilities) belongs in `lib/`.
+  - Infrastructure (Supabase clients, session helper, TMDB client) belongs in `lib/`. Small pure helpers belong in `utils/`.
 - **Import boundaries**:
-  - A page may import from its own folder, from `modules/*`, `components/` and `lib/`.
+  - A page may import from its own folder, from `modules/*`, `components/`, `lib/` and `utils/`.
   - A page must not import from another page's folder.
   - `modules/*` must not import from `app/`, and modules must not import each other directly.
-  - `components/ui` and `lib` must not import from `app/` or `modules/`.
+  - `components/ui`, `lib` and `utils` must not import from `app/` or `modules/`.
+  - `components/shared` must not import from `modules/`, except `AppNavbar`.
 - **Server Actions**: every `actions.ts` starts with `"use server"` and exports only async functions. Helpers (form parsing, origin, etc.) live in separate files without that directive.
 - **Create subfolders on demand**: do not add `components/`, `hooks/` or `types.ts` to a feature until it has something to put there.
 

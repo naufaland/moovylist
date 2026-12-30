@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { TitleSummary } from "@/modules/home/types";
-import { TitleCard } from "../../../components/shared/card/TitleCard";
+import { TitleCard } from "./TitleCard";
 
 type TitleCarouselProps = {
   titles: TitleSummary[];
