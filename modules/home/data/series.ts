@@ -14,3 +14,9 @@ export async function getTopRatedSeries(): Promise<TitleSummary[]> {
   cacheLife("days");
   return (await tmdb("/tv/top_rated")).map((i) => toSummary(i, "tv"));
 }
+
+export async function getPopularSeries(): Promise<TitleSummary[]> {
+  "use cache";
+  cacheLife("days");
+  return (await tmdb("/tv/popular")).map((i) => toSummary(i, "tv"));
+}

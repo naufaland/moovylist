@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NavLinks } from "@/components/shared/navigation/NavLinks";
 import { SearchToggle } from "@/components/shared/SearchToggle";
+import { NavbarShell } from "./NavbarShell";
 
 type NavbarProps = {
   actions?: React.ReactNode;
@@ -9,7 +10,7 @@ type NavbarProps = {
 
 export function Navbar({ actions }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur">
+    <NavbarShell>
       <div className="mx-auto grid h-20 w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 md:px-10">
         <Link href="/" className="flex items-center gap-4 justify-self-start">
           <Image
@@ -29,6 +30,6 @@ export function Navbar({ actions }: NavbarProps) {
           <SearchToggle>{actions}</SearchToggle>
         </div>
       </div>
-    </header>
+    </NavbarShell>
   );
 }

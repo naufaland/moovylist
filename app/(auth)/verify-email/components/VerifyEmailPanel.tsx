@@ -49,6 +49,7 @@ export function VerifyEmailPanel({ email }: { email: string }) {
         </p>
         <div className="flex items-center justify-center gap-1">
           <TextButton
+            variant="primary"
             type="submit"
             underline
             disabled={seconds > 0 || pending}

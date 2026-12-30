@@ -14,10 +14,12 @@ import {
   getTopRatedMovies,
   getTrendingMoviesThisWeek,
   getUpcoming,
+  getPopularMovies,
 } from "@/modules/home/data/movies";
 import {
   getTopRatedSeries,
   getTrendingSeriesThisWeek,
+  getPopularSeries,
 } from "@/modules/home/data/series";
 
 async function HomeSections() {
@@ -30,6 +32,8 @@ async function HomeSections() {
     topMovies,
     topSeries,
     upcoming,
+    popularMovies,
+    popularSeries,
   ] = await Promise.all([
     getNavUser(),
     getTrendingThisWeek(),
@@ -39,6 +43,8 @@ async function HomeSections() {
     getTopRatedMovies(),
     getTopRatedSeries(),
     getUpcoming(),
+    getPopularMovies(),
+    getPopularSeries(),
   ]);
   const isSignedIn = Boolean(user);
 
@@ -72,6 +78,28 @@ async function HomeSections() {
             seeAllHref: "/series",
             content: (
               <TitleCarousel titles={trendingSeries} isSignedIn={isSignedIn} />
+            ),
+          },
+        ]}
+      />
+
+      <TabbedTitleRow
+        heading="Popular"
+        tabs={[
+          {
+            value: "movies",
+            label: "Movies",
+            seeAllHref: "/movies",
+            content: (
+              <TitleCarousel titles={popularMovies} isSignedIn={isSignedIn} />
+            ),
+          },
+          {
+            value: "series",
+            label: "Series",
+            seeAllHref: "/series",
+            content: (
+              <TitleCarousel titles={popularSeries} isSignedIn={isSignedIn} />
             ),
           },
         ]}
