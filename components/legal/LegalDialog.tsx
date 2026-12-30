@@ -31,7 +31,7 @@ export function LegalDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <TextButton type="button" underline>
+        <TextButton variant="ghost" type="button" underline>
           {children}
         </TextButton>
       </DialogTrigger>

@@ -67,6 +67,7 @@ export function LoginForm({ next }: { next: string }) {
       {state.needsConfirmation ? (
         <div className="-mt-2 text-center">
           <TextButton
+            variant="primary"
             type="submit"
             formAction={(formData) => {
               setLatest("resend");
