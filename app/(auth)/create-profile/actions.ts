@@ -29,6 +29,7 @@ export async function createProfile(
     return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
   }
 
+  const nextPath = safePostLoginPath(str(formData.get("next")));
   const supabase = await createClient();
   const {
     data: { user },
@@ -45,6 +46,8 @@ export async function createProfile(
       onboarded_at: new Date().toISOString(),
     })
     .eq("id", user.id)
+    // Never overwrites a profile that is already complete.
+    .is("onboarded_at", null)
     .select("id")
     .maybeSingle();
 
@@ -60,6 +63,26 @@ export async function createProfile(
   }
 
   if (!updated) {
+    // No row changed: the profile is already complete, or it does not exist.
+    const { data: existing, error: readError } = await supabase
+      .from("profiles")
+      .select("onboarded_at")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (readError) {
+      console.error("createProfile:", readError.message);
+      return {
+        error: "Could not save your profile. Please try again.",
+        values,
+      };
+    }
+
+    if (existing?.onboarded_at) {
+      revalidatePath("/", "layout");
+      redirect(nextPath);
+    }
+
     console.error("createProfile: no profile row for user", user.id);
     return {
       error: "Your profile could not be found. Please sign in again.",
@@ -68,5 +91,5 @@ export async function createProfile(
   }
 
   revalidatePath("/", "layout");
-  redirect(safePostLoginPath(str(formData.get("next"))));
+  redirect(nextPath);
 }

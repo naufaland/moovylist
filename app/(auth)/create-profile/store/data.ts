@@ -14,11 +14,14 @@ export async function requireProfileSetup(next?: string) {
   const userId = data?.claims?.sub;
   if (!userId) redirect("/login?next=/create-profile");
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("onboarded_at")
     .eq("id", userId)
     .maybeSingle();
+
+  // Shows error.tsx instead of an empty form for a profile that may be complete.
+  if (error) throw new Error(`requireProfileSetup: ${error.message}`);
   if (profile?.onboarded_at) redirect(nextPath);
 
   return {
