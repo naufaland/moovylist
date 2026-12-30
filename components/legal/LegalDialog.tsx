@@ -30,10 +30,8 @@ export function LegalDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <TextButton variant="ghost" type="button" underline>
-          {children}
-        </TextButton>
+      <DialogTrigger render={<TextButton variant="ghost" underline />}>
+        {children}
       </DialogTrigger>
       <DialogContent className="max-h-[80vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
