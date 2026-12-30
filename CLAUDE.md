@@ -46,6 +46,14 @@ npm run test         # Run Vitest once
 npm run test:watch   # Vitest in watch mode
 ```
 
+### Database
+
+```bash
+npm run db:types     # Regenerate lib/supabase/database.types.ts from the linked project
+```
+
+Run it after every migration. Never edit `database.types.ts` by hand.
+
 ---
 
 ## 📂 Directory Conventions
@@ -79,7 +87,7 @@ moovylist/
 │   ├── legal/                    # Terms and privacy dialog/content
 │   └── providers.tsx
 ├── lib/                          # Infrastructure
-│   ├── supabase/                 # client.ts, server.ts, session.ts
+│   ├── supabase/                 # client.ts, server.ts, session.ts, database.types.ts (generated)
 │   ├── tmdb.ts, safe-load.ts     # TMDB client, fallback for failed loads
 │   └── utils.ts                  # cn
 ├── utils/                        # Small pure helpers: form.ts, format.ts

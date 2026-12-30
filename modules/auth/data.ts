@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 import { safePostLoginPath } from "@/modules/auth/safe-next";
 import type { NavUser } from "./types";
@@ -33,7 +34,7 @@ export const getNavUser = cache(async (): Promise<NavUser | null> => {
 });
 
 export async function getOnboardingPath(
-  supabase: SupabaseClient,
+  supabase: SupabaseClient<Database>,
   userId: string,
   next?: string | null,
 ) {
