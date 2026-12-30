@@ -11,10 +11,12 @@ import type { AuthState } from "@/modules/auth/types";
 import { TextLink } from "@/components/shared/navigation/TextLink";
 import { requestPasswordReset } from "../actions";
 
-export function ResetRequestForm() {
+export function ResetRequestForm({ expired }: { expired: boolean }) {
   const [state, action] = useActionState<AuthState, FormData>(
     requestPasswordReset,
-    {},
+    expired
+      ? { error: "Your session has expired. Request a new reset link." }
+      : {},
   );
 
   return (

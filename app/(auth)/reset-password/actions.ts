@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { str } from "@/utils/form";
@@ -64,10 +65,14 @@ export async function updatePassword(
   const supabase = await createClient();
   const {
     data: { user },
+    error: userError,
   } = await supabase.auth.getUser();
-  if (!user) {
-    return { error: "Your reset link has expired. Request a new one." };
+  if (isAuthRetryableFetchError(userError)) {
+    return { error: "Could not update the password. Please try again." };
   }
+  // Without a session the page swaps to the request form, which drops any
+  // returned state. The query lets that form explain what happened.
+  if (!user) redirect("/reset-password?expired=1");
 
   const { error } = await supabase.auth.updateUser({
     password: parsed.data.password,
