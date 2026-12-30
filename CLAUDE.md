@@ -87,7 +87,7 @@ moovylist/
 │   ├── legal/                    # Terms and privacy dialog/content
 │   └── providers.tsx
 ├── lib/                          # Infrastructure
-│   ├── supabase/                 # client.ts, server.ts, session.ts, database.types.ts (generated)
+│   ├── supabase/                 # server.ts, session.ts, database.types.ts (generated)
 │   ├── tmdb.ts, safe-load.ts     # TMDB client, fallback for failed loads
 │   └── utils.ts                  # cn
 ├── utils/                        # Small pure helpers: form.ts, format.ts

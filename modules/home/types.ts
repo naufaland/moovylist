@@ -23,12 +23,6 @@ export type TitleSummary = {
   voteAverage?: number | null;
 };
 
-export type SearchResult = {
-  page: number;
-  totalPages: number;
-  results: TitleSummary[];
-};
-
 export type TitleUserState = {
   inWatchlist: boolean;
   /** Rating 1-10 dari diary_entries; null bila ditonton tanpa rating. */
