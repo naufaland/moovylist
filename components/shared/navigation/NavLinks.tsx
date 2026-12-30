@@ -27,7 +27,7 @@ export function NavLinks() {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "border-b-2 py-1 text-md font-medium transition-colors",
+              "border-b-2 py-1 text-base font-medium transition-colors",
               active
                 ? "border-primary text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",

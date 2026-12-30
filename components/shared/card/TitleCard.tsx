@@ -62,7 +62,7 @@ export function TitleCard({
         <div className="min-w-0">
           <Link
             href={href}
-            className="block text-base leading-snug font-semibold wrap-break-words hover:underline"
+            className="block text-base leading-snug font-semibold wrap-break-word hover:underline"
           >
             {title.title}
           </Link>
