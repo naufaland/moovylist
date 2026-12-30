@@ -2,6 +2,9 @@ import "server-only";
 
 const TMDB_API = "https://api.themoviedb.org/3";
 
+/** Gives up on a stuck request, so the page can fall back instead of waiting. */
+const TIMEOUT_MS = 8000;
+
 export type TmdbItem = {
   id: number;
   media_type?: string;
@@ -30,6 +33,8 @@ export async function tmdbJson<T>(
       Authorization: `Bearer ${process.env.TMDB_READ_ACCESS_TOKEN}`,
       accept: "application/json",
     },
+    // Covers both the connection and reading the response body.
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`TMDB ${path} failed: ${res.status}`);
   return (await res.json()) as T;
