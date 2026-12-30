@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { SignOutButton } from "@/components/shared/button/SignOutButton";
 import { AuthCard } from "@/modules/auth/components/AuthShell";
 import { CreateProfileForm } from "./components/CreateProfileForm";
 import { requireProfileSetup } from "./store/data";
@@ -18,6 +19,9 @@ async function CreateProfileContent({
       description="Choose a username and add a few details to get started."
     >
       <CreateProfileForm maxDate={today} next={nextPath} />
+      <div className="text-center text-muted-foreground">
+        <SignOutButton />
+      </div>
     </AuthCard>
   );
 }
