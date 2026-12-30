@@ -43,7 +43,11 @@ export async function getOnboardingPath(
     .eq("id", userId)
     .maybeSingle();
 
-  if (error) console.error("getOnboardingPath:", error.message);
+  if (error) {
+    // Unknown is not incomplete. OnboardingGate checks again on the next page.
+    console.error("getOnboardingPath:", error.message);
+    return null;
+  }
 
   if (data?.onboarded_at) return null;
 
